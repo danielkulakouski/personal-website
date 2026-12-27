@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daniel Kulakouski, software developer</title>
-<meta name="description" content="Daniel Kulakouski is a software developer who studied computer science at the University of Waterloo.">
+<meta name="description" content="Daniel Kulakouski is a software development engineer at Amazon who studied computer science at the University of Waterloo.">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1d1d1f;--paper:#fff;--mist:#f5f5f7;--iris:#3a12e0;--grey:#6e6e73}
@@ -15,10 +15,12 @@ a{color:inherit}
 a:focus-visible{outline:3px solid var(--iris);outline-offset:3px}
 nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;padding:14px 5vw;background:#fffc;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:14px;font-weight:500}
 nav a{text-decoration:none;margin-left:20px}nav a:first-child{margin:0;font-weight:700}
-.hero{height:100vh;height:100svh;min-height:560px;position:relative;overflow:hidden;background:var(--mist);text-align:center}
-.hero h1{font-size:clamp(64px,17vw,250px);font-weight:800;line-height:.86;letter-spacing:-.055em;padding-top:15vh;transform:translateY(calc(var(--s,0)*.35px))}
-.hero img{position:absolute;bottom:0;left:50%;width:min(66vh,100vw);translate:-50% 0;transform:translate(calc(var(--x,0)*1px),calc(var(--y,0)*1px));filter:drop-shadow(0 20px 40px #0003)}
-.hero p{position:absolute;bottom:24px;left:5vw;right:5vw;margin:auto;width:fit-content;background:#fffd;backdrop-filter:blur(12px);border-radius:99px;padding:10px 22px;font-weight:500}
+.hero{height:100vh;height:100svh;min-height:560px;position:relative;overflow:hidden;background:#0e0830;color:#fff;text-align:center;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-25%;z-index:-1;background:radial-gradient(circle at 30% 35%,#3a12e0 0,#0000 32%),radial-gradient(circle at 72% 55%,#c02bd6 0,#0000 28%),radial-gradient(circle at 48% 78%,#0a9ee0 0,#0000 30%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8%,-6%) rotate(14deg) scale(1.1)}}
+.hero h1{font-size:min(17vw,19vh,250px);font-weight:800;line-height:.86;letter-spacing:-.055em;padding-top:max(70px,10vh);transform:translateY(calc(var(--s,0)*.35px))}
+.hero img{position:absolute;bottom:0;left:50%;height:min(74%,133vw);translate:-50% 0;transform:translate(calc(var(--x,0)*1px),calc(var(--y,0)*1px));filter:drop-shadow(0 20px 40px #0003)}
+.hero p{position:absolute;bottom:24px;left:5vw;right:5vw;margin:auto;width:fit-content;background:#fffd;color:var(--ink);white-space:nowrap;font-size:clamp(13px,3.8vw,16px);backdrop-filter:blur(12px);border-radius:99px;padding:10px 22px;font-weight:500}
 section{padding:14vh 5vw;max-width:1300px;margin:auto}
 h2{font-size:clamp(40px,7vw,92px);letter-spacing:-.04em;line-height:1;margin-bottom:56px}
 .say{font-size:clamp(30px,4.6vw,62px);font-weight:700;letter-spacing:-.03em;line-height:1.14}
@@ -41,10 +43,14 @@ h2{font-size:clamp(40px,7vw,92px);letter-spacing:-.04em;line-height:1;margin-bot
 @keyframes scan{from{translate:0 -60px}to{translate:0 60px}}
 .ring{width:clamp(90px,16vw,170px);aspect-ratio:1;border-radius:50%;background:currentColor;animation:beat 1.6s infinite}
 @keyframes beat{from{box-shadow:0 0 0 0 #06331f66}to{box-shadow:0 0 0 70px #06331f00}}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}.tiles div{grid-column:span 2;min-height:200px;border-radius:28px;background:var(--mist);padding:26px;display:flex;flex-direction:column;justify-content:space-between;font-size:clamp(20px,2.4vw,30px);font-weight:700;line-height:1.15}.tiles b{font-size:56px}.tiles div:nth-child(n+4){grid-column:span 3}
+@media(max-width:700px){.tiles div,.tiles div:nth-child(n+4){grid-column:span 3;min-height:160px}.tiles div:last-child{grid-column:span 6}nav a{margin-left:14px}nav a:first-child{font-size:13px}}
+@media(max-height:560px){.hero{min-height:0}.hero img{height:66%}.hero p{margin:0}.proj{position:static;height:auto;min-height:420px}}
 .tools{font-size:clamp(70px,12vw,160px);letter-spacing:.1em}
 .skills dl{display:grid;gap:28px}.skills dt{color:var(--grey)}.skills dd{font-size:clamp(24px,3.4vw,44px);font-weight:700;letter-spacing:-.025em;line-height:1.25}
 footer{background:var(--iris);color:#fff;padding:16vh 5vw 40px;text-align:center}
 footer h2{font-size:clamp(52px,11vw,160px)}
+[hidden]{display:none!important}
 footer a.btn{display:inline-block;background:#fff;color:var(--ink);border-radius:99px;padding:14px 30px;margin:6px;text-decoration:none;font-weight:700}
 footer p{margin-top:12vh;opacity:.75;font-size:14px}
 @media(max-width:700px){.job{grid-template-columns:1fr}nav a.opt{display:none}.proj{height:80svh;border-radius:24px}}
@@ -52,20 +58,20 @@ footer p{margin-top:12vh;opacity:.75;font-size:14px}
 </style>
 </head>
 <body>
-<nav><a href="#top">Daniel Kulakouski</a><div><a class="opt" href="#experience">Experience</a><a href="#work">Projects</a><a href="#contact">Contact</a></div></nav>
+<nav><a href="#top">Daniel Kulakouski</a><div><a class="opt" href="#experience">Experience</a><a href="#work">Projects</a><a href="#contact">Contact</a><a class="cv" href="resume.pdf" hidden>Resume</a></div></nav>
 
 <header class="hero" id="top">
 <h1>Daniel<br>Kulakouski</h1>
-<img src="https://raw.githubusercontent.com/danielkulakouski/personal-website/main/src/transparent-profile.png" alt="Portrait of Daniel">
-<p>Software developer in Vancouver</p>
+<img src="portrait.png" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/danielkulakouski/personal-website/main/src/transparent-profile.png'" alt="Portrait of Daniel">
+<p>SDE at Amazon, in Vancouver</p>
 </header>
 
 <main>
-<section><p class="say" id="say">I studied computer science at Waterloo. I like building things end to end, from the database schema to the last tap of haptic feedback. Away from the keyboard it’s fitness, sports, guitar and gaming.</p></section>
+<section><p class="say" id="say">I’m a software development engineer at Amazon with a computer science background from Waterloo. I like building things end to end, from the database schema to the last tap of haptic feedback.</p></section>
 
 <section id="experience">
 <h2>Where I’ve worked.</h2>
-<article class="job"><div><h3>Amazon</h3><small>Software development engineer intern, May to Aug 2022</small></div><p>Built a dashboard to onboard and track the machine learning platforms that measure High-Value Actions, using Lambda, SQS and DynamoDB, and wrote the design document behind it.</p></article>
+<article class="job"><div><h3>Amazon</h3><small>Software development engineer (L5), full time, 3.5 years</small></div><p>As an intern in 2022, I built a dashboard to onboard and track the machine learning platforms that measure High-Value Actions, using Lambda, SQS and DynamoDB, and wrote the design document behind it.</p></article>
 <article class="job"><div><h3>The Co-operators</h3><small>Full stack developer, Sep to Dec 2021</small></div><p>Led development of a React and Node.js app for claims, risk assessments and cheque registers. Designed its PostgreSQL schema and moved it off hard-coded data.</p></article>
 <article class="job"><div><h3>University of Waterloo</h3><small>Instructional support assistant, CS251, Jan to Apr 2021</small></div><p>Wrote a C++ tool that fixes common errors in auto-generated transcripts, cutting transcript time by 30%. Led tutorials and held office hours.</p></article>
 </section>
@@ -77,6 +83,11 @@ footer p{margin-top:12vh;opacity:.75;font-size:14px}
 <article class="proj b"><div><h3>GroTrack</h3><p>Scan a barcode with your webcam and keep track of what’s left, what’s in it and when it expires. Made for HackOn 2.0.</p></div><div class="art"><div class="bars"></div></div></article>
 <article class="proj c"><div><h3>WalkJog</h3><p>An iOS app in Swift that taps or speaks to tell you when to run and when to walk, while tracking speed and distance.</p></div><div class="art"><div class="ring"></div></div></article>
 <article class="proj d"><div><h3>Community Toolbox</h3><p>Rent tools from other people. A PHP and MySQL site built with a group at StarterHacks.</p><a href="https://github.com/danielkulakouski/communitytoolbox">View the code</a></div><div class="art"><div class="tools" aria-hidden="true">🔨🪚🔧</div></div></article>
+</section>
+
+<section id="interests">
+<h2>Off the clock.</h2>
+<div class="tiles"><div><b>⚽</b>Soccer</div><div><b>🏓</b>Table tennis</div><div><b>🎶</b>Live music</div><div><b>🖨️</b>3D printing and modelling</div><div><b>🚗</b>Cars</div></div>
 </section>
 
 <section class="skills">
@@ -93,6 +104,7 @@ footer p{margin-top:12vh;opacity:.75;font-size:14px}
 <h2>Say hello.</h2>
 <a class="btn" href="https://www.linkedin.com/in/danielkulakouski">LinkedIn</a>
 <a class="btn" href="https://github.com/danielkulakouski">GitHub</a>
+<a class="btn cv" href="resume.pdf" hidden>Resume</a>
 <p>© 2026 Daniel Kulakouski</p>
 </footer>
 
@@ -107,6 +119,7 @@ function scroll(){
   words.forEach((w,i)=>w.classList.toggle('on',i<n));
   if(!still)root.style.setProperty('--s',Math.min(scrollY,innerHeight));
 }
+fetch('resume.pdf',{method:'HEAD'}).then(r=>{if(r.ok)document.querySelectorAll('.cv').forEach(a=>a.hidden=false)}).catch(()=>{});
 addEventListener('scroll',scroll,{passive:true});scroll();
 if(!still&&matchMedia('(pointer:fine)').matches)addEventListener('mousemove',e=>{
   root.style.setProperty('--x',(innerWidth/2-e.clientX)/60);
