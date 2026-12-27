@@ -1,0 +1,19 @@
+.hobbies{height:1000vh}
+.slide{justify-content:center;gap:18px;padding:80px 6vw 40px}
+.slide h3{font-size:clamp(36px,6vw,68px)}
+.slide p{font-size:clamp(17px,2vw,22px);max-width:34ch}
+.slide a{font-weight:700}
+.slide iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#0006}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tiles figure{border-radius:28px;background:var(--c);color:#fff;padding:22px;font-size:clamp(17px,2.2vw,28px);font-weight:700;line-height:1.15}
+.tiles svg{display:block;width:100%;aspect-ratio:2;margin-bottom:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.car{animation:ride .35s ease-in-out infinite alternate}
+@keyframes ride{to{transform:translateY(-1.2px)}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:roll .7s linear infinite}
+@keyframes roll{to{transform:rotate(360deg)}}
+.road{stroke-dasharray:10 8;animation:road .45s linear infinite}
+@keyframes road{to{stroke-dashoffset:18}}
+.wind{stroke-dasharray:8 14;animation:road .35s linear infinite}
+@media(max-width:700px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.tiles figure{padding:14px;border-radius:22px}}
+@media(max-height:560px){.slide iframe{width:auto;height:55vh}}
+@media(prefers-reduced-motion:reduce){.hobbies{height:auto}.slide{height:auto}}
