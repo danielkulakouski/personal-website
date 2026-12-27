@@ -25,7 +25,7 @@ h2{font-size:clamp(40px,7vw,92px);letter-spacing:-.04em;line-height:1;margin-bot
 .say span{color:#d2d2d7;transition:color .3s}.say span.on{color:var(--ink)}
 .job{display:grid;grid-template-columns:1fr 1.5fr;gap:8px 48px;padding:40px 0;border-top:1px solid #d2d2d7}
 .job h3{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em;line-height:1.1}
-.job small{font-size:15px;color:var(--grey)}.job p{font-size:19px}.job p+p{grid-column:2}
+.job small{font-size:15px;color:var(--grey)}.job p{font-size:19px}
 .work{max-width:none;background:#000;color:#fff}
 .work h2{max-width:1300px;margin-inline:auto}
 .proj{position:sticky;top:70px;max-width:1300px;margin:0 auto 8vh;height:min(640px,78svh);border-radius:32px;padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
@@ -44,8 +44,12 @@ h2{font-size:clamp(40px,7vw,92px);letter-spacing:-.04em;line-height:1;margin-bot
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .tiles figure{border-radius:28px;background:var(--c);color:#fff;padding:22px;font-size:clamp(17px,2.2vw,28px);font-weight:700;line-height:1.15}
 .tiles svg{display:block;width:100%;aspect-ratio:2;margin-bottom:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.shot{animation:shot 2.4s linear infinite}
-@keyframes shot{30%{transform:translate(38px,-28px)}55%{transform:translate(70px,-20px)}72%,100%{transform:translate(74px,0)}}
+.fly{animation:fly 2.4s linear infinite}
+@keyframes fly{60%,100%{transform:translateX(76px)}}
+.arc{animation:arc 2.4s infinite}
+@keyframes arc{0%{transform:none;animation-timing-function:cubic-bezier(.33,.66,.66,1)}30%{transform:translateY(-26px);animation-timing-function:cubic-bezier(.33,0,.66,.33)}60%,100%{transform:none}}
+.spin{transform-origin:16px 44px;animation:spin 2.4s linear infinite}
+@keyframes spin{60%,100%{transform:rotate(360deg)}}
 .rally{animation:rally 2s linear infinite}
 @keyframes rally{15%{transform:translate(30px,-12px)}30%{transform:translate(62px,8px)}50%{transform:translate(88px,-2px)}65%{transform:translate(58px,-12px)}80%{transform:translate(26px,8px)}}
 .bob{animation:bob .5s ease-in-out infinite alternate}
@@ -55,24 +59,28 @@ h2{font-size:clamp(40px,7vw,92px);letter-spacing:-.04em;line-height:1;margin-bot
 .boat{animation:print 5s linear infinite}
 @keyframes print{0%{clip-path:inset(100% 0 0 0)}80%,100%{clip-path:inset(0 0 0 0)}}
 .lift{animation:lift 5s linear infinite}
-@keyframes lift{80%,100%{transform:translateY(-40px)}}
-.slide{animation:slide .4s ease-in-out infinite alternate}
-@keyframes slide{from{transform:translateX(-20px)}to{transform:translateX(20px)}}
-.tap{animation:bob .4s ease-in-out infinite alternate}
-@media(max-width:700px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.tiles figure{padding:14px;border-radius:22px}nav a{margin-left:14px}nav a:first-child{font-size:13px}.job p+p{grid-column:1}}
+@keyframes lift{80%,100%{transform:translateY(-24px)}}
+.slide{animation:slide .5s ease-in-out infinite alternate}
+@keyframes slide{from{transform:translateX(-15px)}to{transform:translateX(15px)}}
+.stick{animation:stick 2.4s ease-in-out infinite}
+@keyframes stick{20%{transform:translateX(2.5px)}40%{transform:translateY(2.5px)}60%{transform:translateX(-2.5px)}80%{transform:translateY(-2.5px)}}
+.paper{display:block;max-width:820px;margin:0 auto 28px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px #0002}
+.paper canvas{display:block;width:100%;height:auto}
+.resume{max-width:none;background:var(--mist);text-align:center}
+.btn{display:inline-block;background:#fff;color:var(--ink);border-radius:99px;padding:14px 30px;margin:6px;text-decoration:none;font-weight:700}
+.resume .btn{background:var(--ink);color:#fff}
+@media(max-width:700px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.tiles figure{padding:14px;border-radius:22px}nav a{margin-left:14px}nav a:first-child{font-size:13px}}
 @media(max-height:560px){.hero{min-height:0}.hero img{height:66%}.hero p{margin:0}.proj{position:static;height:auto;min-height:420px}}
 .tools{font-size:clamp(70px,12vw,160px);letter-spacing:.1em}
 .skills dl{display:grid;gap:28px}.skills dt{color:var(--grey)}.skills dd{font-size:clamp(24px,3.4vw,44px);font-weight:700;letter-spacing:-.025em;line-height:1.25}
 footer{background:var(--iris);color:#fff;padding:16vh 5vw;text-align:center}
 footer h2{font-size:clamp(52px,11vw,160px)}
-[hidden]{display:none!important}
-footer a.btn{display:inline-block;background:#fff;color:var(--ink);border-radius:99px;padding:14px 30px;margin:6px;text-decoration:none;font-weight:700}
 @media(max-width:700px){.job{grid-template-columns:1fr}nav a.opt{display:none}.proj{height:80svh;border-radius:24px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.hero h1,.hero img{transform:none}.say span{color:var(--ink)}}
 </style>
 </head>
 <body>
-<nav><a href="#top">Daniel Kulakouski</a><div><a class="opt" href="#experience">Experience</a><a href="#work">Projects</a><a href="#contact">Contact</a><a class="cv" href="resume.pdf" hidden>Resume</a></div></nav>
+<nav><a href="#top">Daniel Kulakouski</a><div><a class="opt" href="#experience">Experience</a><a href="#work">Projects</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div></nav>
 
 <header class="hero" id="top">
 <h1>Daniel<br>Kulakouski</h1>
@@ -81,16 +89,16 @@ footer a.btn{display:inline-block;background:#fff;color:var(--ink);border-radius
 </header>
 
 <main>
-<section><p class="say" id="say">I’m an L5 Software Development Engineer with a Bachelor of Computer Science from the University of Waterloo. I like building things end to end, from the database schema to the last tap of haptic feedback.</p></section>
+<section><p class="say" id="say">I’m an L5 Software Development Engineer at Amazon with a Bachelor of Computer Science from the University of Waterloo. I like building things end to end, from the database schema to the last tap of haptic feedback.</p></section>
 
 <section id="experience">
 <h2>Where I’ve worked.</h2>
-<article class="job"><div><h3>Amazon</h3><small>Software development engineer II, Vancouver, Jul 2026 to present<br>Software development engineer, Aug 2023 to Jun 2026</small></div><p>I work on models that predict how marketing activity changes customer behaviour. I also developed an AI chatbot that helps marketing teams and stakeholders understand model outputs and turn them into real-world decisions, influencing millions of dollars a day.</p></article>
-<article class="job"><div><h3>Behaviour Interactive</h3><small>Game programmer, Montreal, Sep to Dec 2022</small></div><p>Worked on a VR game that showcases art through playable experiences. I built the system that turns the player’s own sound into a way of shaping the world around them.</p></article>
-<article class="job"><div><h3>Amazon (Intern)</h3><small>Software development engineer intern, May to Aug 2022</small></div><p>Built a dashboard to onboard and track the machine learning platforms that measure High-Value Actions, using Lambda, SQS and DynamoDB, and wrote the design document behind it.</p></article>
-<article class="job"><div><h3>The Co-operators</h3><small>Full stack developer, Sep to Dec 2021</small></div><p>Led development of a React and Node.js app for claims, risk assessments and cheque registers. Designed its PostgreSQL schema and moved it off hard-coded data.</p></article>
-<article class="job"><div><h3>University of Waterloo</h3><small>Instructional support assistant, CS251, Jan to Apr 2021</small></div><p>Wrote a C++ tool that fixes common errors in auto-generated transcripts, cutting transcript time by 30%. Led tutorials and held office hours.</p></article>
-<article class="job"><div><h3>Before software</h3><small>2017 to 2019</small></div><p>Warehouse material handler at Progistix, swimming instructor and skating rink supervisor for the City of Vaughan, and project safety coordinator at Danval Construction.</p></article>
+<article class="job"><div><h3>Amazon</h3><small>Software Development Engineer II, Vancouver, Jul 2026 to present<br>Software Development Engineer, Aug 2023 to Jun 2026</small></div><p>I work on models that predict how marketing activity changes customer behaviour. I also developed an AI chatbot that helps marketing teams and stakeholders understand model outputs and turn them into real-world decisions, influencing millions of dollars a day.</p></article>
+<article class="job"><div><h3>Behaviour Interactive</h3><small>Game Programmer, Montreal, Sep to Dec 2022</small></div><p>Worked on a VR game that showcases art through playable experiences. I built the system that turns the player’s own sound into a way of shaping the world around them.</p></article>
+<article class="job"><div><h3>Amazon (Intern)</h3><small>Software Development Engineer Intern, May to Aug 2022</small></div><p>Built a dashboard to onboard and track the machine learning platforms that measure High-Value Actions, using Lambda, SQS and DynamoDB, and wrote the design document behind it.</p></article>
+<article class="job"><div><h3>The Co-operators</h3><small>Full Stack Developer, Sep to Dec 2021</small></div><p>Led development of a React and Node.js app for claims, risk assessments and cheque registers. Designed its PostgreSQL schema and moved it off hard-coded data.</p></article>
+<article class="job"><div><h3>University of Waterloo</h3><small>Instructional Support Assistant, CS251, Jan to Apr 2021</small></div><p>Wrote a C++ tool that fixes common errors in auto-generated transcripts, cutting transcript time by 30%. Led tutorials and held office hours.</p></article>
+<article class="job"><div><h3>Before software</h3><small>2017 to 2019</small></div><p>Warehouse Material Handler at Progistix, Swimming Instructor and Skating Rink Supervisor for the City of Vaughan, and Project Safety Coordinator at Danval Construction.</p></article>
 </section>
 
 <section class="work" id="work">
@@ -105,12 +113,12 @@ footer a.btn{display:inline-block;background:#fff;color:var(--ink);border-radius
 <section id="interests">
 <h2>Off the clock.</h2>
 <div class="tiles">
-<figure style="--c:#157347"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M70 22h42M70 32h42M70 42h42M80 12v40M90 12v40M100 12v40" opacity=".4" style="stroke-width:1"/><path d="M70 52V12h42v40M6 52h108"/><g class="shot"><circle cx="16" cy="46" r="5.5" fill="#fff"/><path d="M16 43.5l2.4 1.8-1 2.8h-2.8l-1-2.8z" fill="#157347" stroke="none"/></g></svg><figcaption>Soccer</figcaption></figure>
+<figure style="--c:#157347"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M70 22h42M70 32h42M70 42h42M80 12v40M90 12v40M100 12v40" opacity=".4" style="stroke-width:1"/><path d="M70 52V12h42v40M6 52h108"/><g class="fly"><g class="arc"><g class="spin"><circle cx="16" cy="44" r="8" fill="#fff" stroke="#111" stroke-width="1"/><path d="M16 41l2.85 2.07-1.09 3.36h-3.52l-1.09-3.36z" fill="#111" stroke="none"/><path d="M16 41v-3M18.85 43.07l2.85-.92M17.76 46.43l1.76 2.42M14.24 46.43l-1.76 2.42M13.15 43.07l-2.85-.92" stroke="#111" stroke-width=".8"/><g fill="#111" stroke="none"><path id="pt" d="M13.6 36.5l2.4 2.2 2.4-2.2q-2.400-1-4.8 0z"/><use href="#pt" transform="rotate(72 16 44)"/><use href="#pt" transform="rotate(144 16 44)"/><use href="#pt" transform="rotate(216 16 44)"/><use href="#pt" transform="rotate(288 16 44)"/></g></g></g></g></svg><figcaption>Soccer</figcaption></figure>
 <figure style="--c:#0a5fb4"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M20 40h80M28 40v14M92 40v14M60 40V29"/><circle cx="9" cy="28" r="6" fill="#e5383b"/><path d="M8 34l-3 7"/><circle cx="111" cy="28" r="6" fill="#111"/><path d="M112 34l3 7"/><circle class="rally" cx="17" cy="28" r="3" fill="#fff" stroke="none"/></svg><figcaption>Table tennis</figcaption></figure>
 <figure style="--c:#7b2cbf"><svg viewBox="0 0 120 60" aria-hidden="true"><path class="beam" style="transform-origin:20px 0" d="M20 0L6 52h28z"/><path class="beam" style="transform-origin:100px 0;animation-delay:-2s" d="M100 0L86 52h28z"/><path d="M6 52h108"/><g class="bob"><circle cx="28" cy="22" r="4"/><path d="M28 26v14l-5 12M28 40l5 12M28 31l18-7"/><ellipse cx="28" cy="36" rx="6" ry="4" fill="currentColor"/></g><g class="bob" style="animation-delay:-.25s"><circle cx="60" cy="18" r="4.5"/><path d="M60 23v16l-6 13M60 39l6 13M60 28l8 1M68 52V29"/><circle cx="68" cy="27" r="2" fill="currentColor"/></g><g class="bob" style="animation-delay:-.12s"><circle cx="93" cy="23" r="4"/><path d="M93 27v10M93 30l-11 4M93 30l11 4"/></g><circle cx="93" cy="44" r="8" fill="#7b2cbf"/><path d="M76 34h12M98 34h12M82 34v18M104 34v18"/></svg><figcaption>Live music</figcaption></figure>
-<figure style="--c:#d9480f"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M20 53h80"/><g class="boat" stroke="none" fill="#fff"><path d="M30 37h28l32-5q-2 15-14 20H38q-7-5-8-15zM45 37V22h23v14h-5V26H53v11zM41 22l3-5h27v5zM49 17v-5h7v5z"/><path d="M30 40h60M30 44h60M30 48h60M42 31h28" stroke="#d9480f" stroke-width=".6"/></g><g class="lift"><g class="slide"><path d="M56 45h8l-4 7zM60 45v-6" fill="#1d1d1f"/></g></g></svg><figcaption>3D printing and modelling</figcaption></figure>
+<figure style="--c:#d9480f"><svg viewBox="0 0 120 60" aria-hidden="true"><rect x="22" y="2" width="76" height="56" rx="5"/><path d="M22 50h76"/><circle cx="30" cy="54" r="1.5"/><circle cx="37" cy="54" r="1.5"/><g transform="translate(24 16.8) scale(.6)"><g class="boat" stroke="none" fill="#fff"><path d="M30 37h28l32-5q-2 15-14 20H38q-7-5-8-15zM45 37V22h23v14h-5V26H53v11zM41 22l3-5h27v5zM49 17v-5h7v5z"/><path d="M30 40h60M30 44h60M30 48h60M42 31h28" stroke="#d9480f" stroke-width=".9"/></g></g><g class="lift"><path d="M22 39h76M22 41h76" stroke-width=".8"/><g class="slide"><rect x="54" y="35" width="12" height="9" rx="2.5" fill="#25b172"/><path d="M57 44l3 4 3-4z" fill="#fff"/></g></g></svg><figcaption>3D printing and modelling</figcaption></figure>
 <figure style="--c:#1d1d1f"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M24 44H10V34l16-4 16-14h32l18 14 18 4v10h-8M86 44H40M46 20v10h32"/><circle cx="32" cy="44" r="8"/><circle cx="94" cy="44" r="8"/></svg><figcaption>Cars</figcaption></figure>
-<figure style="--c:#c2185b"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M48 16h24c11 0 18 32 9 34-6 1-8-11-14-11H53c-6 0-8 12-14 11-9-2-2-34 9-34zM48 23v10M43 28h10"/><circle class="tap" cx="73" cy="25" r="2.5"/><circle cx="67" cy="31" r="2.5"/></svg><figcaption>Video games</figcaption></figure>
+<figure style="--c:#c2185b"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M45 9c-7 0-11 3-12 9l-4 27c-1 11 8 12 12 5l6-10h26l6 10c4 7 13 6 12-5l-4-27c-1-6-5-9-12-9-4 0-5 3-9 3H54c-4 0-5-3-9-3z" fill="#fff" stroke="none"/><g stroke="none" fill="#1d1d1f"><circle cx="45" cy="22" r="6" opacity=".25"/><circle class="stick" cx="45" cy="22" r="3.8"/><circle cx="68" cy="32" r="5" opacity=".25"/><circle cx="68" cy="32" r="3.2"/><path d="M49.500 27h3v3.500H56v3h-3.500V37h-3v-3.500H46v-3h3.500z"/><circle cx="60" cy="18" r="2.2"/><circle cx="75" cy="18" r="2.1" fill="#e6a800"/><circle cx="79" cy="22" r="2.1" fill="#d62828"/><circle cx="75" cy="26" r="2.1" fill="#2b9348"/><circle cx="71" cy="22" r="2.1" fill="#1971c2"/></g></svg><figcaption>Video games</figcaption></figure>
 </div>
 </section>
 
@@ -122,13 +130,18 @@ footer a.btn{display:inline-block;background:#fff;color:var(--ink);border-radius
 <div><dt>Data</dt><dd>PostgreSQL, DynamoDB, MongoDB, MySQL</dd></div>
 </dl>
 </section>
+
+<section class="resume" id="resume">
+<h2>Resume.</h2>
+<a class="paper" href="resume.pdf" target="_blank" aria-label="Open resume PDF"><div id="pages">Loading preview…</div></a>
+<a class="btn" href="resume.pdf" download="Daniel-Kulakouski-Resume.pdf">Download PDF</a>
+</section>
 </main>
 
 <footer id="contact">
 <h2>Say hello.</h2>
 <a class="btn" href="https://www.linkedin.com/in/danielkulakouski">LinkedIn</a>
 <a class="btn" href="https://github.com/danielkulakouski">GitHub</a>
-<a class="btn cv" href="resume.pdf" hidden>Resume</a>
 </footer>
 
 <script>
@@ -142,12 +155,27 @@ function scroll(){
   words.forEach((w,i)=>w.classList.toggle('on',i<n));
   if(!still)root.style.setProperty('--s',Math.min(scrollY,innerHeight));
 }
-fetch('resume.pdf',{method:'HEAD'}).then(r=>{if(r.ok)document.querySelectorAll('.cv').forEach(a=>a.hidden=false)}).catch(()=>{});
 addEventListener('scroll',scroll,{passive:true});scroll();
 if(!still&&matchMedia('(pointer:fine)').matches)addEventListener('mousemove',e=>{
   root.style.setProperty('--x',(innerWidth/2-e.clientX)/60);
   root.style.setProperty('--y',Math.max(0,(innerHeight/2-e.clientY)/60));
 });
+</script>
+<script type="module">
+const box=document.getElementById('pages'),base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/';
+try{
+  const pdf=await import(base+'pdf.min.mjs');
+  pdf.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.mjs';
+  const doc=await pdf.getDocument('resume.pdf').promise;
+  const canvases=[];
+  for(let n=1;n<=doc.numPages;n++){
+    const page=await doc.getPage(n),viewport=page.getViewport({scale:2.5}),c=document.createElement('canvas');
+    c.width=viewport.width;c.height=viewport.height;
+    await page.render({canvasContext:c.getContext('2d'),viewport}).promise;
+    canvases.push(c);
+  }
+  box.replaceChildren(...canvases);
+}catch(e){box.textContent='Preview unavailable. Tap to open the PDF.';}
 </script>
 </body>
 </html>
