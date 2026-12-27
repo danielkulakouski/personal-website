@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daniel Kulakouski, software developer</title>
+<meta name="description" content="Daniel Kulakouski is a software developer who studied computer science at the University of Waterloo.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d1f;--paper:#fff;--mist:#f5f5f7;--iris:#3a12e0;--grey:#6e6e73}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter Tight",-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;overflow-x:clip}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--iris);outline-offset:3px}
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;padding:14px 5vw;background:#fffc;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:14px;font-weight:500}
+nav a{text-decoration:none;margin-left:20px}nav a:first-child{margin:0;font-weight:700}
+.hero{height:100vh;height:100svh;min-height:560px;position:relative;overflow:hidden;background:var(--mist);text-align:center}
+.hero h1{font-size:clamp(64px,17vw,250px);font-weight:800;line-height:.86;letter-spacing:-.055em;padding-top:15vh;transform:translateY(calc(var(--s,0)*.35px))}
+.hero img{position:absolute;bottom:0;left:50%;width:min(66vh,100vw);translate:-50% 0;transform:translate(calc(var(--x,0)*1px),calc(var(--y,0)*1px));filter:drop-shadow(0 20px 40px #0003)}
+.hero p{position:absolute;bottom:24px;left:5vw;right:5vw;margin:auto;width:fit-content;background:#fffd;backdrop-filter:blur(12px);border-radius:99px;padding:10px 22px;font-weight:500}
+section{padding:14vh 5vw;max-width:1300px;margin:auto}
+h2{font-size:clamp(40px,7vw,92px);letter-spacing:-.04em;line-height:1;margin-bottom:56px}
+.say{font-size:clamp(30px,4.6vw,62px);font-weight:700;letter-spacing:-.03em;line-height:1.14}
+.say span{color:#d2d2d7;transition:color .3s}.say span.on{color:var(--ink)}
+.job{display:grid;grid-template-columns:1fr 1.5fr;gap:8px 48px;padding:40px 0;border-top:1px solid #d2d2d7}
+.job h3{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em;line-height:1.1}
+.job small{font-size:15px;color:var(--grey)}.job p{font-size:19px}
+.work{max-width:none;background:#000;color:#fff}
+.work h2{max-width:1300px;margin-inline:auto}
+.proj{position:sticky;top:70px;max-width:1300px;margin:0 auto 8vh;height:min(640px,78svh);border-radius:32px;padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.proj h3{font-size:clamp(38px,6vw,84px);letter-spacing:-.045em;line-height:1}
+.proj p{font-size:clamp(17px,1.8vw,22px);max-width:34ch;margin-top:12px}
+.proj a{display:inline-block;margin-top:14px;font-weight:700}
+.art{flex:1;display:grid;place-items:center;min-height:0}
+.a{background:var(--iris)}.b{background:var(--mist);color:var(--ink)}.c{background:#c9f0dc;color:#06331f}.d{background:#1d1d1f}
+.tet{display:grid;grid-template-columns:repeat(6,clamp(30px,5vw,54px));grid-auto-rows:clamp(30px,5vw,54px);gap:4px}
+.tet i{border-radius:7px;background:var(--c);grid-area:var(--g)}
+.bars{width:min(420px,80%);height:45%;background:repeating-linear-gradient(90deg,currentColor 0 4px,#0000 4px 10px,currentColor 10px 20px,#0000 20px 24px,currentColor 24px 26px,#0000 26px 34px);position:relative}
+.bars::after{content:"";position:absolute;inset:50% -24px auto;height:3px;background:#ff2d20;animation:scan 2.4s ease-in-out infinite alternate}
+@keyframes scan{from{translate:0 -60px}to{translate:0 60px}}
+.ring{width:clamp(90px,16vw,170px);aspect-ratio:1;border-radius:50%;background:currentColor;animation:beat 1.6s infinite}
+@keyframes beat{from{box-shadow:0 0 0 0 #06331f66}to{box-shadow:0 0 0 70px #06331f00}}
+.tools{font-size:clamp(70px,12vw,160px);letter-spacing:.1em}
+.skills dl{display:grid;gap:28px}.skills dt{color:var(--grey)}.skills dd{font-size:clamp(24px,3.4vw,44px);font-weight:700;letter-spacing:-.025em;line-height:1.25}
+footer{background:var(--iris);color:#fff;padding:16vh 5vw 40px;text-align:center}
+footer h2{font-size:clamp(52px,11vw,160px)}
+footer a.btn{display:inline-block;background:#fff;color:var(--ink);border-radius:99px;padding:14px 30px;margin:6px;text-decoration:none;font-weight:700}
+footer p{margin-top:12vh;opacity:.75;font-size:14px}
+@media(max-width:700px){.job{grid-template-columns:1fr}nav a.opt{display:none}.proj{height:80svh;border-radius:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.hero h1,.hero img{transform:none}.say span{color:var(--ink)}}
+</style>
+</head>
+<body>
+<nav><a href="#top">Daniel Kulakouski</a><div><a class="opt" href="#experience">Experience</a><a href="#work">Projects</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero" id="top">
+<h1>Daniel<br>Kulakouski</h1>
+<img src="https://raw.githubusercontent.com/danielkulakouski/personal-website/main/src/transparent-profile.png" alt="Portrait of Daniel">
+<p>Software developer in Vancouver</p>
+</header>
+
+<main>
+<section><p class="say" id="say">I studied computer science at Waterloo. I like building things end to end, from the database schema to the last tap of haptic feedback. Away from the keyboard it’s fitness, sports, guitar and gaming.</p></section>
+
+<section id="experience">
+<h2>Where I’ve worked.</h2>
+<article class="job"><div><h3>Amazon</h3><small>Software development engineer intern, May to Aug 2022</small></div><p>Built a dashboard to onboard and track the machine learning platforms that measure High-Value Actions, using Lambda, SQS and DynamoDB, and wrote the design document behind it.</p></article>
+<article class="job"><div><h3>The Co-operators</h3><small>Full stack developer, Sep to Dec 2021</small></div><p>Led development of a React and Node.js app for claims, risk assessments and cheque registers. Designed its PostgreSQL schema and moved it off hard-coded data.</p></article>
+<article class="job"><div><h3>University of Waterloo</h3><small>Instructional support assistant, CS251, Jan to Apr 2021</small></div><p>Wrote a C++ tool that fixes common errors in auto-generated transcripts, cutting transcript time by 30%. Led tutorials and held office hours.</p></article>
+</section>
+
+<section class="work" id="work">
+<h2>Things I’ve built.</h2>
+<article class="proj a"><div><h3>Biquadris</h3><p>Split-screen Tetris in C++, built with a team using the Observer and Factory Method patterns.</p></div>
+<div class="art"><div class="tet"><i style="--c:#ffd60a;--g:3/1/5/3"></i><i style="--c:#ff375f;--g:4/3/5/7"></i><i style="--c:#30d158;--g:3/5/4/7"></i><i style="--c:#64d2ff;--g:1/3/2/6"></i><i style="--c:#64d2ff;--g:2/4/3/5"></i></div></div></article>
+<article class="proj b"><div><h3>GroTrack</h3><p>Scan a barcode with your webcam and keep track of what’s left, what’s in it and when it expires. Made for HackOn 2.0.</p></div><div class="art"><div class="bars"></div></div></article>
+<article class="proj c"><div><h3>WalkJog</h3><p>An iOS app in Swift that taps or speaks to tell you when to run and when to walk, while tracking speed and distance.</p></div><div class="art"><div class="ring"></div></div></article>
+<article class="proj d"><div><h3>Community Toolbox</h3><p>Rent tools from other people. A PHP and MySQL site built with a group at StarterHacks.</p><a href="https://github.com/danielkulakouski/communitytoolbox">View the code</a></div><div class="art"><div class="tools" aria-hidden="true">🔨🪚🔧</div></div></article>
+</section>
+
+<section class="skills">
+<h2>What I use.</h2>
+<dl>
+<div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, Java, C++, C, Swift, Kotlin, PHP, SQL, Bash</dd></div>
+<div><dt>Frameworks</dt><dd>React, Node.js, JavaFX</dd></div>
+<div><dt>Data</dt><dd>PostgreSQL, DynamoDB, MongoDB, MySQL</dd></div>
+</dl>
+</section>
+</main>
+
+<footer id="contact">
+<h2>Say hello.</h2>
+<a class="btn" href="https://www.linkedin.com/in/danielkulakouski">LinkedIn</a>
+<a class="btn" href="https://github.com/danielkulakouski">GitHub</a>
+<p>© 2026 Daniel Kulakouski</p>
+</footer>
+
+<script>
+const root=document.documentElement,say=document.getElementById('say');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+say.innerHTML=say.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ');
+const words=[...say.children];
+function scroll(){
+  const r=say.getBoundingClientRect();
+  const n=(innerHeight*.85-r.top)/(r.height+innerHeight*.25)*words.length;
+  words.forEach((w,i)=>w.classList.toggle('on',i<n));
+  if(!still)root.style.setProperty('--s',Math.min(scrollY,innerHeight));
+}
+addEventListener('scroll',scroll,{passive:true});scroll();
+if(!still&&matchMedia('(pointer:fine)').matches)addEventListener('mousemove',e=>{
+  root.style.setProperty('--x',(innerWidth/2-e.clientX)/60);
+  root.style.setProperty('--y',Math.max(0,(innerHeight/2-e.clientY)/60));
+});
+</script>
+</body>
+</html>
