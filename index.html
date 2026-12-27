@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daniel Kulakouski, software developer</title>
-<meta name="description" content="Daniel Kulakouski is a Software Development Engineer at Amazon with a computer science degree from the University of Waterloo.">
+<meta name="description" content="Daniel Kulakouski is an L5 Software Development Engineer at Amazon with a computer science degree from the University of Waterloo.">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1d1d1f;--mist:#f5f5f7;--iris:#3a12e0;--grey:#6e6e73}
@@ -18,14 +18,14 @@ nav a{text-decoration:none;margin-left:20px}nav a:first-child{margin:0;font-weig
 .hero{height:100vh;height:100svh;min-height:560px;position:relative;overflow:hidden;background:#000;color:#fff;text-align:center}
 .hero h1{font-size:min(17vw,19vh,250px);font-weight:800;line-height:.86;letter-spacing:-.055em;padding-top:max(70px,10vh);transform:translateY(calc(var(--s,0)*.35px))}
 .hero img{position:absolute;bottom:0;left:50%;height:min(74%,133vw);translate:-50% 0;transform:translate(calc(var(--x,0)*1px),calc(var(--y,0)*1px))}
-.hero p{position:absolute;bottom:24px;left:5vw;right:5vw;margin:auto;width:fit-content;background:#fff;color:var(--ink);white-space:nowrap;font-size:clamp(13px,3.8vw,16px);border-radius:99px;padding:10px 22px;font-weight:500}
+.hero p{position:absolute;bottom:24px;left:4vw;right:4vw;margin:auto;width:fit-content;background:#fff;color:var(--ink);font-size:clamp(13px,3.6vw,16px);border-radius:99px;padding:10px 20px;font-weight:500}
 section{padding:14vh 5vw;max-width:1300px;margin:auto}
 h2{font-size:clamp(40px,7vw,92px);letter-spacing:-.04em;line-height:1;margin-bottom:56px}
 .say{font-size:clamp(30px,4.6vw,62px);font-weight:700;letter-spacing:-.03em;line-height:1.14}
 .say span{color:#d2d2d7;transition:color .3s}.say span.on{color:var(--ink)}
 .job{display:grid;grid-template-columns:1fr 1.5fr;gap:8px 48px;padding:40px 0;border-top:1px solid #d2d2d7}
 .job h3{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em;line-height:1.1}
-.job small{font-size:15px;color:var(--grey)}.job p{font-size:19px}
+.job small{font-size:15px;color:var(--grey)}.job p{font-size:19px}.job p+p{grid-column:2}
 .work{max-width:none;background:#000;color:#fff}
 .work h2{max-width:1300px;margin-inline:auto}
 .proj{position:sticky;top:70px;max-width:1300px;margin:0 auto 8vh;height:min(640px,78svh);border-radius:32px;padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
@@ -43,10 +43,23 @@ h2{font-size:clamp(40px,7vw,92px);letter-spacing:-.04em;line-height:1;margin-bot
 @keyframes beat{from{box-shadow:0 0 0 0 #06331f66}to{box-shadow:0 0 0 70px #06331f00}}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .tiles figure{border-radius:28px;background:var(--c);color:#fff;padding:22px;font-size:clamp(17px,2.2vw,28px);font-weight:700;line-height:1.15}
-.tiles svg{display:block;width:100%;aspect-ratio:2;margin-bottom:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tiles .m{animation:move 1.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
-@keyframes move{to{transform:translate(var(--x,0),var(--y,0)) scaleY(var(--k,1))}}
-@media(max-width:700px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.tiles figure{padding:16px;border-radius:22px}nav a{margin-left:14px}nav a:first-child{font-size:13px}}
+.tiles svg{display:block;width:100%;aspect-ratio:2;margin-bottom:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.shot{animation:shot 2.4s linear infinite}
+@keyframes shot{30%{transform:translate(38px,-28px)}55%{transform:translate(70px,-20px)}72%,100%{transform:translate(74px,0)}}
+.rally{animation:rally 2s linear infinite}
+@keyframes rally{15%{transform:translate(30px,-12px)}30%{transform:translate(62px,8px)}50%{transform:translate(88px,-2px)}65%{transform:translate(58px,-12px)}80%{transform:translate(26px,8px)}}
+.bob{animation:bob .5s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-2px)}}
+.beam{stroke:none;fill:#fff;opacity:.18;animation:sway 2s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.boat{animation:print 5s linear infinite}
+@keyframes print{0%{clip-path:inset(100% 0 0 0)}80%,100%{clip-path:inset(0 0 0 0)}}
+.lift{animation:lift 5s linear infinite}
+@keyframes lift{80%,100%{transform:translateY(-40px)}}
+.slide{animation:slide .4s ease-in-out infinite alternate}
+@keyframes slide{from{transform:translateX(-20px)}to{transform:translateX(20px)}}
+.tap{animation:bob .4s ease-in-out infinite alternate}
+@media(max-width:700px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.tiles figure{padding:14px;border-radius:22px}nav a{margin-left:14px}nav a:first-child{font-size:13px}.job p+p{grid-column:1}}
 @media(max-height:560px){.hero{min-height:0}.hero img{height:66%}.hero p{margin:0}.proj{position:static;height:auto;min-height:420px}}
 .tools{font-size:clamp(70px,12vw,160px);letter-spacing:.1em}
 .skills dl{display:grid;gap:28px}.skills dt{color:var(--grey)}.skills dd{font-size:clamp(24px,3.4vw,44px);font-weight:700;letter-spacing:-.025em;line-height:1.25}
@@ -63,8 +76,8 @@ footer a.btn{display:inline-block;background:#fff;color:var(--ink);border-radius
 
 <header class="hero" id="top">
 <h1>Daniel<br>Kulakouski</h1>
-<img src="portrait.png" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/danielkulakouski/personal-website/main/src/transparent-profile.png'" alt="Portrait of Daniel">
-<p>SDE II at Amazon, in Vancouver</p>
+<img src="IMG_3277.png" alt="Portrait of Daniel">
+<p>L5 Software Development Engineer at Amazon</p>
 </header>
 
 <main>
@@ -72,8 +85,8 @@ footer a.btn{display:inline-block;background:#fff;color:var(--ink);border-radius
 
 <section id="experience">
 <h2>Where I’ve worked.</h2>
-<article class="job"><div><h3>Amazon</h3><small>Vancouver, Aug 2023 to present</small></div><p><b>Software Development Engineer II</b>, Jul 2026 to present<br><b>Software Development Engineer</b>, Aug 2023 to Jun 2026</p></article>
-<article class="job"><div><h3>Behaviour Interactive</h3><small>Montreal, Sep to Dec 2022</small></div><p>Game programmer, co-op.</p></article>
+<article class="job"><div><h3>Amazon</h3><small>Software development engineer II, Vancouver, Jul 2026 to present<br>Software development engineer, Aug 2023 to Jun 2026</small></div><p>I work on models that predict how marketing activity changes customer behaviour. I also developed an AI chatbot that helps marketing teams and stakeholders understand model outputs and turn them into real-world decisions, influencing millions of dollars a day.</p></article>
+<article class="job"><div><h3>Behaviour Interactive</h3><small>Game programmer, Montreal, Sep to Dec 2022</small></div><p>Worked on a VR game that showcases art through playable experiences. I built the system that turns the player’s own sound into a way of shaping the world around them.</p></article>
 <article class="job"><div><h3>Amazon (Intern)</h3><small>Software development engineer intern, May to Aug 2022</small></div><p>Built a dashboard to onboard and track the machine learning platforms that measure High-Value Actions, using Lambda, SQS and DynamoDB, and wrote the design document behind it.</p></article>
 <article class="job"><div><h3>The Co-operators</h3><small>Full stack developer, Sep to Dec 2021</small></div><p>Led development of a React and Node.js app for claims, risk assessments and cheque registers. Designed its PostgreSQL schema and moved it off hard-coded data.</p></article>
 <article class="job"><div><h3>University of Waterloo</h3><small>Instructional support assistant, CS251, Jan to Apr 2021</small></div><p>Wrote a C++ tool that fixes common errors in auto-generated transcripts, cutting transcript time by 30%. Led tutorials and held office hours.</p></article>
@@ -92,12 +105,12 @@ footer a.btn{display:inline-block;background:#fff;color:var(--ink);border-radius
 <section id="interests">
 <h2>Off the clock.</h2>
 <div class="tiles">
-<figure style="--c:#157347"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M70 50V10h44v40M70 20h44M82 10v40M94 10v40M106 10v40" opacity=".5"/><g class="m" style="--x:50px;--y:-18px"><circle cx="24" cy="44" r="9"/><path d="M24 40l4 3-2 5h-4l-2-5z"/></g></svg><figcaption>Soccer</figcaption></figure>
-<figure style="--c:#0a5fb4"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M8 48h104M60 48V36"/><circle cx="20" cy="30" r="9" fill="#e5383b"/><path d="M20 39v8"/><circle class="m" style="--x:62px;--y:-10px" cx="32" cy="24" r="4" fill="#fff"/></svg><figcaption>Table tennis</figcaption></figure>
-<figure style="--c:#7b2cbf"><svg viewBox="0 0 120 60" aria-hidden="true" style="stroke-width:6"><path class="m" style="--k:2.5" d="M25 52V40"/><path class="m" style="--k:.4;animation-duration:.9s" d="M42 52V16"/><path class="m" style="--k:2;animation-duration:.7s" d="M59 52V32"/><path class="m" style="--k:.5;animation-duration:1.1s" d="M76 52V10"/><path class="m" style="--k:3;animation-duration:.8s" d="M93 52V40"/></svg><figcaption>Live music</figcaption></figure>
-<figure style="--c:#d9480f"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M20 6h80M20 6v48h80V6M42 52h36M46 47h28M50 42h20M54 37h12"/><g class="m" style="--x:20px;animation-duration:.8s"><path d="M44 6v16h12V6M47 22l3 7 3-7"/></g></svg><figcaption>3D printing and modelling</figcaption></figure>
-<figure style="--c:#1d1d1f"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M10 44v-10l16-4 16-14h32l18 14 18 4v10h-10M84 44H42M22 44H10M46 20v10h32"/><circle cx="32" cy="44" r="8"/><circle cx="94" cy="44" r="8"/></svg><figcaption>Cars</figcaption></figure>
-<figure style="--c:#c2185b"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M38 14h44c16 0 24 36 14 38-8 2-12-12-20-12H44c-8 0-12 14-20 12-10-2-2-38 14-38zM40 22v12M34 28h12"/><circle class="m" style="--y:2px;animation-duration:.4s" cx="80" cy="24" r="3"/><circle cx="72" cy="32" r="3"/></svg><figcaption>Video games</figcaption></figure>
+<figure style="--c:#157347"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M70 22h42M70 32h42M70 42h42M80 12v40M90 12v40M100 12v40" opacity=".4" style="stroke-width:1"/><path d="M70 52V12h42v40M6 52h108"/><g class="shot"><circle cx="16" cy="46" r="5.5" fill="#fff"/><path d="M16 43.5l2.4 1.8-1 2.8h-2.8l-1-2.8z" fill="#157347" stroke="none"/></g></svg><figcaption>Soccer</figcaption></figure>
+<figure style="--c:#0a5fb4"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M20 40h80M28 40v14M92 40v14M60 40V29"/><circle cx="9" cy="28" r="6" fill="#e5383b"/><path d="M8 34l-3 7"/><circle cx="111" cy="28" r="6" fill="#111"/><path d="M112 34l3 7"/><circle class="rally" cx="17" cy="28" r="3" fill="#fff" stroke="none"/></svg><figcaption>Table tennis</figcaption></figure>
+<figure style="--c:#7b2cbf"><svg viewBox="0 0 120 60" aria-hidden="true"><path class="beam" style="transform-origin:20px 0" d="M20 0L6 52h28z"/><path class="beam" style="transform-origin:100px 0;animation-delay:-2s" d="M100 0L86 52h28z"/><path d="M6 52h108"/><g class="bob"><circle cx="28" cy="22" r="4"/><path d="M28 26v14l-5 12M28 40l5 12M28 31l18-7"/><ellipse cx="28" cy="36" rx="6" ry="4" fill="currentColor"/></g><g class="bob" style="animation-delay:-.25s"><circle cx="60" cy="18" r="4.5"/><path d="M60 23v16l-6 13M60 39l6 13M60 28l8 1M68 52V29"/><circle cx="68" cy="27" r="2" fill="currentColor"/></g><g class="bob" style="animation-delay:-.12s"><circle cx="93" cy="23" r="4"/><path d="M93 27v10M93 30l-11 4M93 30l11 4"/></g><circle cx="93" cy="44" r="8" fill="#7b2cbf"/><path d="M76 34h12M98 34h12M82 34v18M104 34v18"/></svg><figcaption>Live music</figcaption></figure>
+<figure style="--c:#d9480f"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M20 53h80"/><g class="boat" stroke="none" fill="#fff"><path d="M30 37h28l32-5q-2 15-14 20H38q-7-5-8-15zM45 37V22h23v14h-5V26H53v11zM41 22l3-5h27v5zM49 17v-5h7v5z"/><path d="M30 40h60M30 44h60M30 48h60M42 31h28" stroke="#d9480f" stroke-width=".6"/></g><g class="lift"><g class="slide"><path d="M56 45h8l-4 7zM60 45v-6" fill="#1d1d1f"/></g></g></svg><figcaption>3D printing and modelling</figcaption></figure>
+<figure style="--c:#1d1d1f"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M24 44H10V34l16-4 16-14h32l18 14 18 4v10h-8M86 44H40M46 20v10h32"/><circle cx="32" cy="44" r="8"/><circle cx="94" cy="44" r="8"/></svg><figcaption>Cars</figcaption></figure>
+<figure style="--c:#c2185b"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M48 16h24c11 0 18 32 9 34-6 1-8-11-14-11H53c-6 0-8 12-14 11-9-2-2-34 9-34zM48 23v10M43 28h10"/><circle class="tap" cx="73" cy="25" r="2.5"/><circle cx="67" cy="31" r="2.5"/></svg><figcaption>Video games</figcaption></figure>
 </div>
 </section>
 
