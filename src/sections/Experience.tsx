@@ -49,7 +49,7 @@ export function Experience() {
               <img
                 alt=""
                 src={logo}
-                className="size-9 object-contain mix-blend-multiply grayscale transition duration-300 group-hover:scale-110 group-hover:grayscale-0 [@media(hover:none)]:group-data-reached:grayscale-0"
+                className="size-9 object-contain grayscale transition duration-300 group-hover:scale-110 group-hover:grayscale-0 [@media(hover:none)]:group-data-reached:grayscale-0"
               />
               <h3 className="text-[clamp(26px,3vw,42px)] font-bold leading-tight tracking-tight">
                 {company}
