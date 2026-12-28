@@ -1,4 +1,3 @@
-import "@fontsource-variable/inter-tight";
 import { StrictMode, Fragment } from "react";
 import { createRoot } from "react-dom/client";
 import { Hero, About } from "./Intro";

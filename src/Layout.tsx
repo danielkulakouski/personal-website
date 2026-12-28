@@ -15,6 +15,19 @@ const links = {
 };
 
 export function Navbar() {
+  const [logo, setLogo] = useState("/dk.png");
+  useLayoutEffect(() => {
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    function loadLogo() {
+      if (!media.matches)
+        void import("./DK-small.webp?inline").then(({ default: url }) =>
+          setLogo(url),
+        );
+    }
+    loadLogo();
+    media.addEventListener("change", loadLogo);
+    return () => media.removeEventListener("change", loadLogo);
+  }, []);
   const [open, setOpen] = useState(false);
   return (
     <nav
@@ -30,11 +43,7 @@ export function Navbar() {
       >
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcSet="/dk.png" />
-          <img
-            src="/DK-small.webp"
-            alt=""
-            className="h-[34px] w-[60px] object-contain"
-          />
+          <img src={logo} alt="" className="h-[34px] w-[60px] object-contain" />
         </picture>
         Daniel Kulakouski
       </a>
