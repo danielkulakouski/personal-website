@@ -51,34 +51,6 @@ export const patterns = {
       </>
     ),
   },
-  toolkit: {
-    width: 108,
-    height: 108,
-    art: (
-      <>
-        <rect
-          x="10"
-          y="10"
-          width="88"
-          height="88"
-          fill="none"
-          rx="18"
-          stroke="currentColor"
-          strokeWidth="2.5"
-        />
-        <rect
-          x="22"
-          y="18"
-          width="64"
-          height="62"
-          fill="none"
-          rx="12"
-          stroke="currentColor"
-          strokeWidth="2.5"
-        />
-      </>
-    ),
-  },
   resume: {
     width: 320,
     height: 260,

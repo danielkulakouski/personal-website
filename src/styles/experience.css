@@ -1,0 +1,61 @@
+.experience {
+  background:
+    radial-gradient(ellipse 60% 42% at 95% 8%, #ffad8a99, transparent),
+    radial-gradient(ellipse 72% 44% at 0 70%, #ffb28f88, transparent),
+    linear-gradient(145deg, #ffe7c7, #ffd0b4 48%, #ffdf98);
+}
+[data-section="experience"] .pattern {
+  opacity: 0.055;
+}
+.job {
+  position: relative;
+}
+.job::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -13px;
+  width: 14px;
+  height: 14px;
+  border-radius: 100%;
+  background: #bc8a78;
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px #bf937a;
+}
+.job[data-reached]::before {
+  background: var(--color-iris);
+  box-shadow: 0 0 0 1px var(--color-iris);
+}
+.job:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: -7px;
+  border-left: 2px solid #c69584;
+}
+.job .dates {
+  color: #604238;
+  transition:
+    color 0.35s,
+    translate 0.35s;
+}
+.job[data-reached] .dates {
+  color: var(--color-iris);
+}
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .job:not([data-reached]) .dates {
+    translate: 0 6px;
+  }
+}
+@media (max-width: 379px) {
+  .job summary {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .job summary .dates {
+    width: 100%;
+    padding-left: 36px;
+  }
+}

@@ -4,8 +4,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node stage-preview.mjs",
-    "preview": "vite preview"
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "build:pages": "npm run build && node scripts/stage-pages.mjs",
+    "test": "playwright test",
+    "check": "tsc --noEmit && prettier --check src scripts tests playwright.config.ts vite.config.ts README.md package.json tsconfig.json"
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "^6.0.1",
@@ -16,10 +19,12 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "vite": "^7.3.8"

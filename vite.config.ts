@@ -8,15 +8,13 @@ export default defineConfig({
   build: {
     outDir: "../dist",
     emptyOutDir: true,
-    // The preview Worker only serves root-level JS, CSS, PNG, PDF and HTML.
-    assetsDir: "",
-    assetsInlineLimit: (file) => file.endsWith(".woff2") || undefined,
     rollupOptions: {
       output: {
+        // Keep the PDF worker on the same JavaScript MIME type as the app.
         assetFileNames: ({ names }) =>
           names.some((name) => name.endsWith(".mjs"))
-            ? "[name]-[hash].js"
-            : "[name]-[hash][extname]",
+            ? "assets/[name]-[hash].js"
+            : "assets/[name]-[hash][extname]",
       },
     },
   },
