@@ -1,11 +1,9 @@
 .experience {
-  background:
-    radial-gradient(ellipse 60% 42% at 95% 8%, #ffad8a99, transparent),
-    radial-gradient(ellipse 72% 44% at 0 70%, #ffb28f88, transparent),
-    linear-gradient(145deg, #ffe7c7, #ffd0b4 48%, #ffdf98);
+  background: linear-gradient(145deg, #f0edf9, #d9d1ed);
 }
 [data-section="experience"] .pattern {
-  opacity: 0.055;
+  color: #b3a3d4;
+  opacity: 0.2;
 }
 .job {
   position: relative;
@@ -18,9 +16,9 @@
   width: 14px;
   height: 14px;
   border-radius: 100%;
-  background: #bc8a78;
+  background: #998bb7;
   border: 3px solid white;
-  box-shadow: 0 0 0 1px #bf937a;
+  box-shadow: 0 0 0 1px #998bb7;
 }
 .job[data-reached]::before {
   background: var(--color-iris);
@@ -33,7 +31,7 @@
   top: 0;
   bottom: 0;
   left: -7px;
-  border-left: 2px solid #c69584;
+  border-left: 2px solid #b3a3d4;
 }
 .job .dates {
   color: #604238;
