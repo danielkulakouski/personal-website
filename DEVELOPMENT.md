@@ -21,3 +21,7 @@ If Cloudflare currently serves the repository root, update that setting before d
 ## Smoke test
 
 Check the menu below and above 701px. Scroll through Projects and confirm the final panel aligns with the right edge. Check landscape and reduced motion for vertically stacked projects. Open the résumé, confirm the preview renders and click the logo to return to the top.
+
+## Static preview fallback
+
+The Vite input is src/index.html. The root index.html, assets/ and copies of public files are generated for the root-based preview. Refresh them with npm run build followed by node stage-preview.mjs --refresh when committing changes. Once the preview uses dist exclusively, these generated copies and the staging step can be removed.
