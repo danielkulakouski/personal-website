@@ -1,6 +1,0 @@
-{
-  "name": "daniel-website-preview",
-  "compatibility_date": "2026-01-01",
-  "build": { "command": "npm run build && node stage-preview.mjs" },
-  "assets": { "directory": "./dist" }
-}

@@ -5,10 +5,7 @@ Run `npm run build` to type-check and build, then `npm run preview` to review th
 
 ## Deployment
 
-Build the redesign branch with `npm run build`. Serve only `dist/` at the site root.
-For the preview Worker, the equivalent explicit deploy command after building is
-`npx wrangler deploy --name daniel-website-preview --assets ./dist`.
-If Cloudflare currently serves the repository root, update that setting before deploying.
+This branch supports the original static preview deployment. Edit src/index.html and the React files in src. Run `npm run build` before pushing. The build also refreshes the root index.html, assets and public file copies. Commit those generated files with source changes until the host is configured to deploy dist directly. For a new deployment, use dist as the static directory.
 
 ## Editing
 
@@ -21,7 +18,3 @@ If Cloudflare currently serves the repository root, update that setting before d
 ## Smoke test
 
 Check the menu below and above 701px. Scroll through Projects and confirm the final panel aligns with the right edge. Check landscape and reduced motion for vertically stacked projects. Open the résumé, confirm the preview renders and click the logo to return to the top.
-
-## Static preview fallback
-
-The Vite input is src/index.html. The root index.html, assets/ and copies of public files are generated for the root-based preview. Refresh them with npm run build followed by node stage-preview.mjs --refresh when committing changes. Once the preview uses dist exclusively, these generated copies and the staging step can be removed.
