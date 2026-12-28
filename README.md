@@ -2,7 +2,7 @@
 
 [danielkulakouski.com](https://danielkulakouski.com) · My software engineering portfolio, work history, and résumé.
 
-Built with React, TypeScript, Vite, Tailwind CSS, and Motion. Scrolling turns the chrome DK logo, advances the career timeline, and moves through illustrated project cards. With reduced motion enabled, the projects stack vertically and the technology list stays still. The résumé viewer loads PDF.js on demand.
+Built with React, TypeScript, Vite, Tailwind CSS, and Motion. Scrolling turns the chrome DK logo, advances the career timeline, and moves through illustrated project cards. With reduced motion enabled, the projects stack vertically and the technology list stays still. The build generates a [first-page preview](scripts/render-resume.mjs) from the résumé PDF. The browser loads it as an image and links to the original document.
 
 ## Run locally
 
@@ -34,7 +34,7 @@ npx playwright install chromium
 npm test
 ```
 
-The checks cover TypeScript and formatting. The [browser tests](tests/portfolio.spec.ts) start a preview of the latest build and exercise desktop and mobile layouts. Install Chromium once per Playwright version. For manual review, run `npm run preview`.
+The checks cover TypeScript and formatting. The [browser tests](tests/portfolio.spec.ts) start a preview of the latest build and exercise desktop, tablet, and mobile layouts. Install Chromium once per Playwright version. For manual review, run `npm run preview`.
 
 ## Publish
 

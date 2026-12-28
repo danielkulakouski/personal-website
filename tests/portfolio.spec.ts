@@ -44,9 +44,12 @@ test("the résumé renders and the copy button writes the displayed email", asyn
   await page
     .locator("#resume")
     .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
-  await expect(
-    page.getByLabel("Open resume PDF").locator("canvas").first(),
-  ).toBeVisible({ timeout: 15000 });
+  const preview = page.getByLabel("Open resume PDF");
+  await expect(preview).toHaveAttribute("href", "/resume.pdf");
+  await preview
+    .locator("img")
+    .evaluate((img: HTMLImageElement) => img.decode());
+  await expect(preview.locator("img")).toBeInViewport();
   await page
     .locator("#contact")
     .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));

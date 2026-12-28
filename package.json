@@ -8,13 +8,14 @@
     "preview": "vite preview",
     "build:pages": "npm run build && node scripts/stage-pages.mjs",
     "test": "playwright test",
-    "check": "tsc --noEmit && prettier --check src scripts tests playwright.config.ts vite.config.ts README.md package.json tsconfig.json"
+    "check": "tsc --noEmit && prettier --check src scripts tests playwright.config.ts vite.config.ts README.md package.json tsconfig.json",
+    "prebuild": "node scripts/render-resume.mjs",
+    "predev": "node scripts/render-resume.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "^6.0.1",
     "lucide-react": "^1.96.0",
     "motion": "^12.43.0",
-    "pdfjs-dist": "^5.7.284",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -27,6 +28,8 @@
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
-    "vite": "^7.3.8"
+    "vite": "^7.3.8",
+    "pdfjs-dist": "^5.7.284",
+    "@napi-rs/canvas": "^0.1.100"
   }
 }

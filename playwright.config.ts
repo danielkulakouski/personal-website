@@ -8,6 +8,14 @@ export default defineConfig({
     url: baseURL,
   },
   projects: [
+    {
+      name: "tablet",
+      use: {
+        viewport: { width: 820, height: 1180 },
+        hasTouch: true,
+        deviceScaleFactor: 2,
+      },
+    },
     { name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
     {
       name: "mobile",
