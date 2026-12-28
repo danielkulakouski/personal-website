@@ -99,41 +99,48 @@ export const jobs = [
   {
     company: "Amazon",
     roles: [
-      "Software Development Engineer II, Vancouver, Jul 2026 to present",
-      "Software Development Engineer, Aug 2023 to Jun 2026",
+      {
+        title: "Software Development Engineer II, Vancouver",
+        dates: "Jul 2026 – Present",
+      },
+      { title: "Software Development Engineer", dates: "Aug 2023 – Jun 2026" },
     ],
     description:
-      "I work on models that predict how marketing activity changes customer behaviour. I also developed an AI chatbot that helps marketing teams and stakeholders understand model outputs and turn them into real-world decisions, influencing millions of dollars a day.",
+      "I build machine learning systems that help Amazon’s marketing teams understand how their investments affect customer behaviour. I also built an AI assistant that lets teams ask questions about model results and use the answers to guide millions of dollars in daily marketing spend.",
   },
   {
     company: "Behaviour Interactive",
-    roles: ["Game Programmer, Montreal, Sep to Dec 2022"],
+    roles: [{ title: "Game Programmer, Montreal", dates: "Sep – Dec 2022" }],
     description:
       "Worked on a VR game that showcases art through playable experiences. I built the system that turns the player’s own sound into a way of shaping the world around them.",
   },
   {
     company: "Amazon (Intern)",
-    roles: ["Software Development Engineer Intern, May to Aug 2022"],
+    roles: [
+      {
+        title: "Software Development Engineer Intern",
+        dates: "May – Aug 2022",
+      },
+    ],
     description:
       "Built a dashboard to onboard and track the machine learning platforms that measure High-Value Actions, using Lambda, SQS, and DynamoDB, and wrote the design document behind it.",
   },
   {
     company: "The Co-operators",
-    roles: ["Full Stack Developer, Sep to Dec 2021"],
+    roles: [{ title: "Full Stack Developer", dates: "Sep – Dec 2021" }],
     description:
       "Led development of a React and Node.js app for claims, risk assessments, and cheque registers. Designed its PostgreSQL schema and moved it off hard-coded data.",
   },
   {
     company: "University of Waterloo",
-    roles: ["Instructional Support Assistant, CS251, Jan to Apr 2021"],
+    roles: [
+      {
+        title: "Instructional Support Assistant, CS251",
+        dates: "Jan – Apr 2021",
+      },
+    ],
     description:
       "Wrote a C++ tool that fixes common errors in auto-generated transcripts, cutting transcript time by 30%. Led tutorials and held office hours.",
-  },
-  {
-    company: "Before software",
-    roles: ["2017 to 2019"],
-    description:
-      "Warehouse Material Handler at Progistix, Swimming Instructor and Skating Rink Supervisor for the City of Vaughan, and Project Safety Coordinator at Danval Construction.",
   },
 ] as const;
 export const toolkit = [
@@ -146,4 +153,5 @@ export const toolkit = [
   { title: "Data", items: "PostgreSQL, DynamoDB, MongoDB, MySQL" },
 ] as const;
 export const about =
-  "I’m an L5 Software Development Engineer at Amazon with a Bachelor of Computer Science from the University of Waterloo. At work, I build models and AI tools that help marketing teams make decisions. Outside of work, I make games and web apps, design 3D prints, and catch live music. I’m happiest when an idea turns into something people actually use." as const;
+  "I’m a Software Engineer II at Amazon in Vancouver. I build machine learning systems and AI tools for marketing teams. I studied computer science at the University of Waterloo. Outside work, I make games and web apps, design 3D prints, and work on my car.";
+export const email = "dan.kulakouski@gmail.com";

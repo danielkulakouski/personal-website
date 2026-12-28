@@ -13,8 +13,12 @@ This branch supports the original static preview deployment. Edit src/index.html
 - Match each project ID to its illustration in `src/art/Scenes.tsx`.
 - Edit hobby labels and their animated SVGs together in `src/art/Hobbies.tsx`.
 - Replace the PDF or portrait in `public/`, keeping filename capitalization.
-- The animated logo is `src/DK-small.webp`. The favicon and reduced-motion logo use `public/dk.png`.
+- The animated logo is `src/DK-frames.webp (10 × 12 sprite sheet)`. The favicon and reduced-motion logo use `public/dk.png`.
 
 ## Smoke test
 
 Check the menu below and above 701px. Scroll through Projects and confirm the final panel aligns with the right edge. Check landscape and reduced motion for vertically stacked projects. Open the résumé, confirm the preview renders and click the logo to return to the top.
+
+## Employer artwork
+
+Small raster marks identify past employers. The image sources are [Amazon](https://logowik.com/content/uploads/images/amazon6707.jpg), [Behaviour Interactive](https://cdn.mobygames.com/logos/17354191-behaviour-interactive-inc.png), [Co-operators](https://cdn.brandfetch.io/id4egM2Uwy/w/400/h/400/theme/dark/icon.jpeg) and [Waterloo](https://alis.alberta.ca/media/2s4ijvxj/uwaterloo-optometry-logo2.jpg).

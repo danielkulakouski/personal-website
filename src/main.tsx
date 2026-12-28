@@ -1,40 +1,15 @@
-import { StrictMode, Fragment } from "react";
+import { Experience } from "./Experience";
+import { Toolkit } from "./Toolkit";
+import { Copy, Check } from "lucide-react";
+import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Hero, About } from "./Intro";
 import { Projects } from "./Projects";
 import { Section, Button, Navbar } from "./Layout";
 import { Resume } from "./Resume";
-import { jobs, toolkit } from "./content";
+import { email } from "./content";
 import { hobbies } from "./art/Hobbies";
 import "./globals.css";
-
-function Experience() {
-  return (
-    <Section id="experience" title="Where I’ve worked.">
-      {jobs.map((job) => (
-        <article
-          key={job.company}
-          className="grid gap-x-12 gap-y-2 border-t border-[#d2d2d7] py-9 wide:grid-cols-[1fr_1.5fr]"
-        >
-          <div>
-            <h3 className="text-[clamp(28px,3.4vw,44px)] leading-[1.1] font-bold tracking-[-.03em]">
-              {job.company}
-            </h3>
-            <small className="text-[15px] text-muted">
-              {job.roles.map((role, i) => (
-                <Fragment key={role}>
-                  {i > 0 && <br />}
-                  {role}
-                </Fragment>
-              ))}
-            </small>
-          </div>
-          <p className="text-[19px]">{job.description}</p>
-        </article>
-      ))}
-    </Section>
-  );
-}
 
 function Interests() {
   return (
@@ -55,36 +30,52 @@ function Interests() {
   );
 }
 
-function Toolkit() {
-  return (
-    <Section id="toolkit" title="My toolkit." className="bg-[#f5f5f7]">
-      <dl className="grid gap-7">
-        {toolkit.map(({ title, items }) => (
-          <div key={title}>
-            <dt className="text-muted">{title}</dt>
-            <dd className="text-[clamp(24px,3.4vw,44px)] leading-tight font-bold tracking-[-.025em]">
-              {items}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </Section>
-  );
-}
-
 function Contact() {
+  const [status, setStatus] = useState("");
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setStatus("Copied!");
+    } catch {
+      setStatus("Select the address to copy it manually.");
+    }
+    window.setTimeout(() => setStatus(""), 3000);
+  }
   return (
     <Section
       id="contact"
       title="Say hello."
       className="flex flex-col items-center justify-center bg-iris text-white"
     >
+      <div className="flex items-center gap-1">
+        <a
+          className="select-all text-[clamp(16px,4.7vw,46px)] font-medium tracking-tight hover:underline"
+          href={"mailto:" + email}
+        >
+          {email}
+        </a>
+        <button
+          type="button"
+          aria-label="Copy email address"
+          title="Copy email address"
+          onClick={copyEmail}
+          className="cursor-pointer rounded-full p-3 hover:bg-white/20"
+        >
+          {status === "Copied!" ? <Check /> : <Copy />}
+        </button>
+      </div>
+      <span role="status" className="h-10">
+        {status}
+      </span>
       <div className="flex gap-3 p-1.5">
         <Button href="https://www.linkedin.com/in/danielkulakouski">
           LinkedIn
         </Button>
         <Button href="https://github.com/danielkulakouski">GitHub</Button>
       </div>
+      <p className="mt-16 text-sm text-white/85">
+        Designed and built by Daniel Kulakouski.
+      </p>
     </Section>
   );
 }

@@ -25,9 +25,7 @@ export function Hero() {
     return () => window.removeEventListener("mousemove", follow);
   }, [x, y, reduced]);
   return (
-    <header
-      className="relative top-0 isolate h-svh min-h-[560px] overflow-hidden bg-black text-center text-white motion-safe:sticky [@media(max-height:560px)]:min-h-0"
-    >
+    <header className="relative top-0 isolate h-svh min-h-[560px] overflow-hidden bg-black text-center text-white motion-safe:sticky [@media(max-height:560px)]:min-h-0">
       <motion.h1
         style={{ y: reduced ? 0 : titleY }}
         className="pt-[max(70px,10vh)] text-[min(17vw,19vh,250px)] leading-[.86] font-extrabold tracking-[-.055em]"
@@ -43,7 +41,7 @@ export function Hero() {
         className="absolute bottom-0 left-1/2 h-[min(70%,115vw)] max-w-none -translate-x-1/2 drop-shadow-[0_0_30px_#fff3] [@media(max-height:560px)]:h-[66%]"
       />
       <p className="absolute inset-x-[4vw] bottom-6 mx-auto w-fit rounded-full bg-white px-5 py-2.5 text-[clamp(13px,3.6vw,16px)] font-medium text-ink [@media(max-height:560px)]:bottom-2.5">
-        L5 Software Development Engineer at Amazon
+        Software Engineer II at Amazon
       </p>
     </header>
   );
@@ -80,7 +78,7 @@ export function About() {
     >
       <p
         ref={ref}
-        className="text-[clamp(30px,4.6vw,62px)] leading-[1.14] font-bold tracking-[-.03em]"
+        className="text-[clamp(25px,3.7vw,50px)] leading-[1.14] font-bold tracking-[-.03em]"
       >
         {words.map((word, i) => (
           <span

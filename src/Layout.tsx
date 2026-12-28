@@ -1,3 +1,4 @@
+import { Logo } from "./Logo";
 import {
   useLayoutEffect,
   useRef,
@@ -15,19 +16,6 @@ const links = {
 };
 
 export function Navbar() {
-  const [logo, setLogo] = useState("/dk.png");
-  useLayoutEffect(() => {
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
-    function loadLogo() {
-      if (!media.matches)
-        void import("./DK-small.webp?inline").then(({ default: url }) =>
-          setLogo(url),
-        );
-    }
-    loadLogo();
-    media.addEventListener("change", loadLogo);
-    return () => media.removeEventListener("change", loadLogo);
-  }, []);
   const [open, setOpen] = useState(false);
   return (
     <nav
@@ -41,10 +29,7 @@ export function Navbar() {
         onClick={() => setOpen(false)}
         className="flex items-center gap-2 font-bold max-wide:text-[13px]"
       >
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcSet="/dk.png" />
-          <img src={logo} alt="" className="h-[34px] w-[60px] object-contain" />
-        </picture>
+        <Logo />
         Daniel Kulakouski
       </a>
       <button
@@ -137,13 +122,14 @@ export function Section({
   useLayoutEffect(() => {
     const panel = ref.current!;
     const resize = () => {
+      if (id === "experience") return;
       panel.style.top = "min(0px, calc(100lvh - " + panel.offsetHeight + "px))";
     };
     const observer = new ResizeObserver(resize);
     observer.observe(panel);
     resize();
     return () => observer.disconnect();
-  }, []);
+  }, [id]);
   const Tag = id === "contact" ? "footer" : "section";
   return (
     <>
@@ -152,11 +138,11 @@ export function Section({
       <Tag
         data-section={id}
         ref={ref}
-        className={`relative isolate overflow-hidden px-[max(5vw,(100%_-_1200px)/2)] py-[14vh] shadow-[0_-6px_24px_#0004] motion-safe:sticky motion-safe:min-h-lvh ${className}`}
+        className={`relative isolate overflow-hidden px-[max(5vw,(100%_-_1200px)/2)] py-[14vh] shadow-[0_-6px_24px_#0004] ${id === "experience" ? "" : "motion-safe:sticky"} motion-safe:min-h-lvh ${className}`}
       >
         <Heading large={id === "contact"}>{title}</Heading>
         {children}
-        {id !== "contact" && <Pattern id={id} />}
+        {id !== "contact" && id !== "toolkit" && <Pattern id={id} />}
       </Tag>
     </>
   );

@@ -259,5 +259,94 @@ h2::before {
   font-family: "Inter Tight Variable";
   font-weight: 100 900;
   font-display: swap;
-  src: url("@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2") format("woff2");
+  src: url("@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2")
+    format("woff2");
+}
+[data-section="experience"] .pattern {
+  opacity: 0.038;
+}
+.job {
+  position: relative;
+}
+.job::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -13px;
+  width: 14px;
+  height: 14px;
+  border-radius: 100%;
+  background: #ddd;
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px #ccc;
+}
+.job[data-reached]::before {
+  background: var(--color-iris);
+  box-shadow: 0 0 0 1px var(--color-iris);
+}
+.job:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: -7px;
+  border-left: 2px solid #ddd;
+}
+.job .dates {
+  color: #666;
+  transition:
+    color 0.35s,
+    translate 0.35s;
+}
+.job[data-reached] .dates {
+  color: var(--color-iris);
+}
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .job:not([data-reached]) .dates {
+    translate: 0 6px;
+  }
+}
+.ticker {
+  display: flex;
+  width: max-content;
+  white-space: pre;
+  font-size: clamp(30px, 3.7vw, 62px);
+  letter-spacing: -0.035em;
+  line-height: 1.55;
+  color: #a9bcff;
+  animation: marquee 60s linear infinite;
+}
+.ticker:nth-child(even) {
+  animation-direction: reverse;
+  animation-duration: 52s;
+}
+.ticker:nth-child(3) {
+  animation-duration: 45s;
+}
+@media (hover: hover) {
+  .ticker:hover {
+    animation-play-state: paused;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (min-width: 960px) and (min-height: 791px) and (prefers-reduced-motion: no-preference) {
+  #work article {
+    justify-content: flex-start;
+    padding-top: clamp(104px, 17vh, 220px);
+  }
+}
+@media (max-width: 379px) {
+  .job summary {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .job summary .dates {
+    width: 100%;
+    padding-left: 36px;
+  }
 }

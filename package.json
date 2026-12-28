@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "^6.0.1",
+    "lucide-react": "^1.96.0",
     "motion": "^12.43.0",
     "pdfjs-dist": "^5.7.284",
     "react": "^19.3.1",
