@@ -303,7 +303,7 @@ h2::before {
   }
   #work:not([data-scroll-animation]) .project-track {
     transition-property: transform;
-    transition-timing-function: linear;
+    transition-timing-function: cubic-bezier(0.16, 0.44, 0.54, 0.91);
   }
   #work[data-scroll-animation] {
     view-timeline-name: --projects;
@@ -321,4 +321,8 @@ h2::before {
   to {
     transform: translate3d(var(--travel, 0px), 0, 0);
   }
+}
+
+[data-offscreen] svg * {
+  animation-play-state: paused;
 }

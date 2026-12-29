@@ -11,7 +11,7 @@ import { about } from "../data/profile";
 
 export function Hero() {
   const { scrollY } = useScroll();
-  const titleY = useTransform(scrollY, (y) => y * 0.35);
+  const titleY = useTransform(scrollY, (y) => Math.min(y, innerHeight) * 0.35);
   const x = useMotionValue(0),
     y = useMotionValue(0);
   const reduced = useReducedMotion();

@@ -77,25 +77,33 @@ export function Projects() {
     panel.toggleAttribute("data-scroll-animation", native);
     let travel = 0;
     let lastX = -1;
-    let lastTime = 0;
+    let lastTime = -Infinity;
+    let width = 0;
+    let direction = 0;
     function sync() {
       const x = Math.min(
         travel,
         Math.max(0, -panel.getBoundingClientRect().top),
       );
       if (x === lastX) return;
-      // Bridge gaps between touch updates without queuing motion or overshooting.
+      // Follow the first movement and direction changes immediately. Only
+      // interpolate repeated, widely spaced samples during a continuous swipe.
       const now = performance.now();
-      const jump = lastX < 0 || Math.abs(x - lastX) > panel.clientWidth / 2;
-      const interval = Math.round(now - lastTime);
-      const duration = jump || interval < 24 ? 0 : Math.min(90, interval);
+      const interval = now - lastTime;
+      const delta = x - lastX;
+      const continuing = direction === Math.sign(delta) && interval < 150;
+      const smooth =
+        continuing && interval >= 24 && Math.abs(delta) < width / 2;
+      const duration = smooth ? Math.min(90, Math.round(interval)) : 0;
       row.style.transitionDuration = duration + "ms";
+      direction = Math.sign(delta);
       lastTime = now;
       lastX = x;
       row.style.transform = `translate3d(${-x}px, 0, 0)`;
     }
     const measure = () => {
-      travel = Math.max(0, row.scrollWidth - panel.clientWidth);
+      width = panel.clientWidth;
+      travel = Math.max(0, row.scrollWidth - width);
       panel.style.height = "calc(100lvh + " + travel + "px)";
       if (native) row.style.setProperty("--travel", -travel + "px");
       else sync();

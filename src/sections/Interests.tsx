@@ -1,10 +1,26 @@
+import { useEffect, useRef } from "react";
 import { hobbies } from "../art/Hobbies";
 import { Section } from "../components/Layout";
 
 export function Interests() {
+  const grid = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = grid.current!;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        element.toggleAttribute("data-offscreen", !entry.isIntersecting);
+      },
+      { rootMargin: "100px" },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   return (
     <Section id="interests" title="Off the clock.">
-      <div className="grid grid-cols-2 gap-2.5 wide:grid-cols-3 wide:gap-4">
+      <div
+        ref={grid}
+        className="grid grid-cols-2 gap-2.5 wide:grid-cols-3 wide:gap-4"
+      >
         {hobbies.map(({ color, title, art }) => (
           <figure
             key={title}
