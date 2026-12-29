@@ -10,35 +10,56 @@ export function Experience() {
     const points = Array.from(
       list.querySelectorAll<HTMLElement>("[data-point]"),
     );
+    const headings = points.map((point) =>
+      point.querySelector<HTMLElement>("[data-heading]")!,
+    );
+    let centers: number[] = [];
     function update() {
-      const top = list.getBoundingClientRect().top;
-      const edge = innerHeight * 0.65;
-      const y = Math.min(
-        points[points.length - 1].offsetTop,
-        Math.max(0, edge - top),
+      const edge = innerHeight * 0.65 - list.getBoundingClientRect().top;
+      const progress = Math.max(
+        0,
+        Math.min(edge, centers[centers.length - 1]) - centers[0],
       );
-      list.style.setProperty("--progress", y + "px");
-      for (const point of points)
-        point.toggleAttribute(
-          "data-reached",
-          point.offsetTop <= edge - top + 1,
-        );
+      list.style.setProperty("--progress", progress + "px");
+      points.forEach((point, i) =>
+        point.toggleAttribute("data-reached", centers[i] <= edge + 1),
+      );
     }
-    const observer = new ResizeObserver(update);
+    function measure() {
+      const top = list.getBoundingClientRect().top;
+      centers = headings.map((heading) => {
+        const rect = heading.getBoundingClientRect();
+        return rect.top + rect.height / 2 - top;
+      });
+      const offsets = points.map((point, i) => centers[i] - point.offsetTop);
+      points.forEach((point, i) =>
+        point.style.setProperty("--dot", offsets[i] + "px"),
+      );
+      list.style.setProperty("--start", centers[0] + "px");
+      list.style.setProperty(
+        "--length",
+        centers[centers.length - 1] - centers[0] + "px",
+      );
+      update();
+    }
+    const observer = new ResizeObserver(measure);
     observer.observe(list);
+    headings.forEach((heading) => observer.observe(heading));
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    update();
+    window.addEventListener("resize", measure);
+    measure();
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("resize", measure);
     };
   }, []);
   return (
     <Section id="experience" title="Where I’ve worked." className="experience">
       <div className="relative" ref={timeline}>
-        <div className="absolute left-[5px] top-0 h-[var(--progress)] w-0.5 bg-iris motion-reduce:hidden" />
+        <div className="absolute left-[5px] top-[var(--start)] h-[var(--length)] w-0.5 bg-[#b3a3d4]">
+          <div className="h-[var(--progress)] bg-iris motion-reduce:hidden" />
+        </div>
         {jobs.map(({ company, logo, roles, description }) => (
           <article
             data-point
@@ -51,7 +72,10 @@ export function Experience() {
                 src={logo}
                 className="size-9 object-contain grayscale transition duration-300 group-hover:scale-110 group-hover:grayscale-0 [@media(hover:none)]:group-data-reached:grayscale-0"
               />
-              <h3 className="text-[clamp(26px,3vw,42px)] font-bold leading-tight tracking-tight">
+              <h3
+                data-heading
+                className="text-[clamp(26px,3vw,42px)] font-bold leading-tight tracking-tight"
+              >
                 {company}
               </h3>
             </div>
@@ -74,7 +98,7 @@ export function Experience() {
         <details data-point className="job group ml-3 pl-4 wide:pl-8">
           <summary className="flex cursor-pointer items-center gap-3 text-[clamp(23px,3vw,42px)] font-bold tracking-tight">
             <Plus className="shrink-0 transition-transform group-open:rotate-45" />
-            Before software
+            <span data-heading>Before software</span>
             <span className="dates ml-auto text-base font-medium tracking-normal">
               2017 – 2019
             </span>

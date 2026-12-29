@@ -11,7 +11,8 @@
 .job::before {
   content: "";
   position: absolute;
-  top: 0;
+  top: var(--dot);
+  transform: translateY(-50%);
   left: -13px;
   width: 14px;
   height: 14px;
@@ -23,15 +24,6 @@
 .job[data-reached]::before {
   background: var(--color-iris);
   box-shadow: 0 0 0 1px var(--color-iris);
-}
-.job:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  bottom: 0;
-  left: -7px;
-  border-left: 2px solid #b3a3d4;
 }
 .job .dates {
   color: #604238;

@@ -24,6 +24,25 @@ test("project navigation brings the first card into view", async ({
   await expect(first.getByRole("heading", { level: 3 })).toBeInViewport();
 });
 
+test("timeline dots align with each heading", async ({ page }) => {
+  await page.evaluate(() => document.fonts.ready);
+  const errors = await page.locator("[data-point]").evaluateAll((points) =>
+    points.map((point) => {
+      const heading = point
+        .querySelector("[data-heading]")!
+        .getBoundingClientRect();
+      const dot = getComputedStyle(point, "::before");
+      const center =
+        point.getBoundingClientRect().top +
+        parseFloat(dot.top) +
+        parseFloat(dot.height) / 2 +
+        new DOMMatrix(dot.transform).m42;
+      return Math.abs(center - heading.top - heading.height / 2);
+    }),
+  );
+  expect(Math.max(...errors)).toBeLessThan(1);
+});
+
 test("scrolling advances the timeline and the earlier roles expand", async ({
   page,
 }) => {
