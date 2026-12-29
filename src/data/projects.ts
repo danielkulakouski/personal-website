@@ -7,8 +7,9 @@ export const projects = [
       "Concert recordings can fill up iCloud storage even when they’re rarely watched. This open-source tool uses AI to identify them and archives the originals in low-cost cloud storage. It verifies transfers, resumes interrupted jobs, enforces usage limits and includes a private gallery. A custom prompt lets it archive other types of videos.",
     tags: ["iOS Shortcuts", "Cloudflare", "AI"],
     category: "Built with",
-    href: "https://github.com/danielkulakouski/concert-archive-public",
-    label: "View on GitHub",
+    href: "https://concert-archive-gallery.dan-kulakouski.workers.dev/",
+    label: "Website",
+    repository: "https://github.com/danielkulakouski/concert-archive-public",
   },
   {
     name: "Sports Calendar Sync",
