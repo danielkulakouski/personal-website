@@ -20,6 +20,7 @@ export const projects = [
     category: "Built with",
     href: "https://sportscalsync.dan-kulakouski.workers.dev/",
     label: "Website",
+    repository: "https://github.com/danielkulakouski/sports-calendar-sync",
   },
   {
     name: "GroTrack",
