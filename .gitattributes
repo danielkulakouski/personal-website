@@ -4,10 +4,3 @@
 *.webp binary
 *.pdf binary
 *.woff2 binary
-
-# Generated GitHub Pages output
-/index.html linguist-generated=true
-/assets/** linguist-generated=true
-/dk.png linguist-generated=true
-/grad.PNG linguist-generated=true
-/resume.pdf linguist-generated=true

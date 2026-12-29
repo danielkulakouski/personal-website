@@ -6,7 +6,6 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "build:pages": "npm run build && node scripts/stage-pages.mjs",
     "test": "playwright test",
     "check": "tsc --noEmit && prettier --check src scripts tests playwright.config.ts vite.config.ts README.md package.json tsconfig.json",
     "prebuild": "node scripts/render-resume.mjs",

@@ -38,9 +38,9 @@ The checks cover TypeScript and formatting. The [browser tests](tests/portfolio.
 
 ## Publish
 
-GitHub Pages serves the root of the `redesign` branch. Run `npm run build:pages` before committing site changes. This builds the site in `dist/` and [copies the output](scripts/stage-pages.mjs) into the publishing directory.
+Every push to `redesign` runs the [deployment workflow](.github/workflows/deploy.yml). GitHub Actions installs dependencies, checks the source, builds the site and publishes only `dist/` to [danielkulakouski.com](https://danielkulakouski.com).
 
-Commit the generated `assets/`, root `index.html`, and any updated root images or PDF alongside the source changes. Edit the originals under `src/` and `public/` so the next build preserves your changes. [CNAME](CNAME) sets the custom domain.
+Commit changes to the source and assets in `src/` and `public/`. The build generates the résumé preview and production bundles automatically. The custom domain is managed in the repository’s Pages settings.
 
 ## Credits
 
