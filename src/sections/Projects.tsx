@@ -69,9 +69,12 @@ export function Projects() {
     const panel = section.current!,
       row = track.current!;
     if (reduced) return;
+    // Touch momentum can make a view timeline briefly replay an older position.
     const native =
+      navigator.maxTouchPoints === 0 &&
       CSS.supports("animation-timeline: --projects") &&
       CSS.supports("animation-range: contain");
+    panel.toggleAttribute("data-scroll-animation", native);
     let travel = 0;
     let lastX = -1;
     function sync() {
@@ -97,6 +100,7 @@ export function Projects() {
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", sync);
+      panel.removeAttribute("data-scroll-animation");
       panel.style.height = "";
       row.style.transform = "";
       row.style.removeProperty("--travel");

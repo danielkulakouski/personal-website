@@ -110,3 +110,29 @@ test("project cards track scrolling in both directions", async ({ page }) => {
       .toBeLessThan(2);
   }
 });
+
+test("touch scrolling keeps the project track moving forward", async ({
+  page,
+  hasTouch,
+}) => {
+  test.skip(!hasTouch);
+  const section = page.locator("#work");
+  await expect(section).not.toHaveAttribute("data-scroll-animation", "");
+  const positions = await section.evaluate(async (panel) => {
+    const track = panel.querySelector(".project-track")!;
+    const start = panel.getBoundingClientRect().top + scrollY;
+    const travel = panel.getBoundingClientRect().height - innerHeight;
+    const samples: number[] = [];
+    for (let step = 0; step <= 32; step++) {
+      window.scrollTo({
+        top: start + (travel * step) / 32,
+        behavior: "instant",
+      });
+      await new Promise(requestAnimationFrame);
+      samples.push(track.getBoundingClientRect().left);
+    }
+    return samples;
+  });
+  for (let i = 1; i < positions.length; i++)
+    expect(positions[i]).toBeLessThan(positions[i - 1]);
+});

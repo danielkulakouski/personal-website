@@ -301,15 +301,13 @@ h2::before {
   .project-track {
     will-change: transform;
   }
-  @supports (animation-timeline: --projects) and (animation-range: contain) {
-    #work {
-      view-timeline-name: --projects;
-    }
-    .project-track {
-      animation: explore linear both;
-      animation-timeline: --projects;
-      animation-range: contain;
-    }
+  #work[data-scroll-animation] {
+    view-timeline-name: --projects;
+  }
+  #work[data-scroll-animation] .project-track {
+    animation: explore linear both;
+    animation-timeline: --projects;
+    animation-range: contain;
   }
 }
 @keyframes explore {
