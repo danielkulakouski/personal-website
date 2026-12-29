@@ -19,7 +19,7 @@ export const projects = [
     tags: ["Cloudflare Workers", "Cloudflare KV", "ESPN data"],
     category: "Built with",
     href: "https://sportscalsync.dan-kulakouski.workers.dev/",
-    label: "Open the app",
+    label: "Website",
   },
   {
     name: "GroTrack",
