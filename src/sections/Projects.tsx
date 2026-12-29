@@ -1,12 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { useLayoutEffect, useRef } from "react";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { Heading, Button } from "../components/Layout";
 import { projects } from "../data/projects";
 import { scenes } from "../art/Scenes";
@@ -70,31 +64,44 @@ function Project({
 export function Projects() {
   const section = useRef<HTMLElement>(null),
     track = useRef<HTMLDivElement>(null);
-  const distance = useMotionValue(0);
-  const { scrollYProgress } = useScroll({
-    target: section,
-    offset: ["start start", "end end"],
-  });
-  const x = useTransform(() => -scrollYProgress.get() * distance.get());
   const reduced = useReducedMotion();
   useLayoutEffect(() => {
     const panel = section.current!,
       row = track.current!;
     if (reduced) return;
+    const native =
+      CSS.supports("animation-timeline: --projects") &&
+      CSS.supports("animation-range: contain");
+    let travel = 0;
+    let lastX = -1;
+    function sync() {
+      const x = Math.min(
+        travel,
+        Math.max(0, -panel.getBoundingClientRect().top),
+      );
+      if (x === lastX) return;
+      lastX = x;
+      row.style.transform = `translate3d(${-x}px, 0, 0)`;
+    }
     const measure = () => {
-      const travel = Math.max(0, row.scrollWidth - panel.clientWidth);
-      distance.set(travel);
+      travel = Math.max(0, row.scrollWidth - panel.clientWidth);
       panel.style.height = "calc(100lvh + " + travel + "px)";
+      if (native) row.style.setProperty("--travel", -travel + "px");
+      else sync();
     };
     const observer = new ResizeObserver(measure);
     observer.observe(row);
     observer.observe(panel);
     measure();
+    if (!native) window.addEventListener("scroll", sync, { passive: true });
     return () => {
       observer.disconnect();
+      window.removeEventListener("scroll", sync);
       panel.style.height = "";
+      row.style.transform = "";
+      row.style.removeProperty("--travel");
     };
-  }, [distance, reduced]);
+  }, [reduced]);
   function start() {
     const first = track.current!.querySelector("article")!;
     if (reduced || matchMedia("(max-height:620px)").matches) {
@@ -109,10 +116,9 @@ export function Projects() {
   return (
     <section ref={section} id="work" className="relative bg-black">
       <div className="top-0 overflow-clip motion-safe:sticky motion-safe:h-lvh">
-        <motion.div
+        <div
           ref={track}
-          style={{ x: reduced ? 0 : x }}
-          className="motion-safe:flex motion-safe:h-full motion-safe:w-max motion-reduce:[&>*]:w-full"
+          className="project-track motion-safe:flex motion-safe:h-full motion-safe:w-max motion-reduce:[&>*]:w-full"
         >
           <div className={slide}>
             <Heading>Selected projects.</Heading>
@@ -131,7 +137,7 @@ export function Projects() {
           {projects.map((project, index) => (
             <Project key={project.id} project={project} index={index} />
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

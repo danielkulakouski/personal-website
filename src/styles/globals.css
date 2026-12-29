@@ -295,3 +295,28 @@ h2::before {
     padding-top: clamp(104px, 17vh, 220px);
   }
 }
+
+/* The section fills the viewport for exactly the sticky part of the scroll. */
+@media (min-height: 621px) and (prefers-reduced-motion: no-preference) {
+  .project-track {
+    will-change: transform;
+  }
+  @supports (animation-timeline: --projects) and (animation-range: contain) {
+    #work {
+      view-timeline-name: --projects;
+    }
+    .project-track {
+      animation: explore linear both;
+      animation-timeline: --projects;
+      animation-range: contain;
+    }
+  }
+}
+@keyframes explore {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--travel, 0px), 0, 0);
+  }
+}

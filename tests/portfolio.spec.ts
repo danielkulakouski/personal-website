@@ -95,3 +95,18 @@ test("reduced motion stacks projects and shows the static toolkit", async ({
   for (let i = 1; i < bounds.length; i++)
     expect(bounds[i].top).toBeGreaterThanOrEqual(bounds[i - 1].bottom - 1);
 });
+
+test("project cards track scrolling in both directions", async ({ page }) => {
+  const track = page.locator(".project-track");
+  for (const fraction of [0.5, 1, 0.25, 0]) {
+    const target = await page.locator("#work").evaluate((el, f) => {
+      const bounds = el.getBoundingClientRect();
+      const distance = (bounds.height - innerHeight) * f;
+      window.scrollBy({ top: bounds.top + distance, behavior: "instant" });
+      return -distance;
+    }, fraction);
+    await expect
+      .poll(async () => Math.abs((await track.boundingBox())!.x - target))
+      .toBeLessThan(2);
+  }
+});
