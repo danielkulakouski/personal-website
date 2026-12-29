@@ -1,4 +1,40 @@
 export const scenes = {
+  concert: (
+    <>
+      <defs>
+        <linearGradient id="stage-light" x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor="#ffd2ae" />
+          <stop offset="1" stopColor="#ff76ae" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M64 0H90L365 340H170ZM306 0H340L218 350H10Z"
+        fill="url(#stage-light)"
+        opacity=".65"
+      />
+      <g
+        transform="translate(287 96) rotate(33)"
+        fill="none"
+        stroke="#ffe9cc"
+        strokeWidth="7"
+      >
+        <circle cy="-24" r="30" />
+        <path
+          d="M-29 -31H29M-14 3L-8 72H8L14 3M0 72V82C0 119 70 83 70 138"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+      <g stroke="#ff91b5" strokeWidth="6" strokeLinecap="round">
+        {[
+          8, 16, 28, 14, 36, 52, 23, 12, 19, 6, 14, 32, 18, 44, 69, 48, 24, 38,
+          14, 7, 23, 34, 19, 9, 14, 29, 48, 66, 37, 19, 40, 11, 8, 26, 12, 6,
+        ].map((h, i) => (
+          <path key={i} d={`M${8 + i * 11} ${626 - h}v${2 * h}`} />
+        ))}
+      </g>
+    </>
+  ),
   calendar: (
     <>
       <rect

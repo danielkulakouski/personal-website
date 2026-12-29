@@ -1,5 +1,16 @@
 export const projects = [
   {
+    name: "Concert Archive",
+    color: "#581b51",
+    id: "concert",
+    description:
+      "Concert videos were filling up my iCloud storage. I built an open-source tool that uses AI to find them, archives the originals in low-cost cloud storage and verifies each transfer. It resumes interrupted jobs, enforces usage limits and includes a private gallery. Change the AI prompt to archive other kinds of videos.",
+    tags: ["iOS Shortcuts", "Cloudflare", "AI"],
+    category: "Built with",
+    href: "https://github.com/danielkulakouski/concert-archive-public",
+    label: "View on GitHub",
+  },
+  {
     name: "Sports Calendar Sync",
     color: "#0e4a6b",
     id: "calendar",
