@@ -4,7 +4,7 @@ export const projects = [
     color: "#581b51",
     id: "concert",
     description:
-      "Concert videos were filling up my iCloud storage. I built an open-source tool that uses AI to find them, archives the originals in low-cost cloud storage and verifies each transfer. It resumes interrupted jobs, enforces usage limits and includes a private gallery. Change the AI prompt to archive other kinds of videos.",
+      "Concert recordings can fill up iCloud storage even when they’re rarely watched. This open-source tool uses AI to identify them and archives the originals in low-cost cloud storage. It verifies transfers, resumes interrupted jobs, enforces usage limits and includes a private gallery. A custom prompt lets it archive other types of videos.",
     tags: ["iOS Shortcuts", "Cloudflare", "AI"],
     category: "Built with",
     href: "https://github.com/danielkulakouski/concert-archive-public",
