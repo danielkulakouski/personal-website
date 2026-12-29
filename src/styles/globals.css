@@ -301,6 +301,10 @@ h2::before {
   .project-track {
     will-change: transform;
   }
+  #work:not([data-scroll-animation]) .project-track {
+    transition-property: transform;
+    transition-timing-function: linear;
+  }
   #work[data-scroll-animation] {
     view-timeline-name: --projects;
   }

@@ -54,10 +54,14 @@ export function About() {
     if (reduced) return;
     const paragraph = ref.current!;
     const panel = paragraph.parentElement!;
+    let visible = -1;
     function reveal() {
       const count =
         ((0.6 - panel.getBoundingClientRect().top / innerHeight) / 0.6) *
         words.length;
+      const next = Math.max(0, Math.min(words.length, Math.ceil(count)));
+      if (next === visible) return;
+      visible = next;
       Array.from(paragraph.children).forEach((word, i) =>
         word.classList.toggle("opacity-25", i >= count),
       );

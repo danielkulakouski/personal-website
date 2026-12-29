@@ -123,16 +123,26 @@ test("touch scrolling keeps the project track moving forward", async ({
     const start = panel.getBoundingClientRect().top + scrollY;
     const travel = panel.getBoundingClientRect().height - innerHeight;
     const samples: number[] = [];
+    const errors: number[] = [];
     for (let step = 0; step <= 32; step++) {
-      window.scrollTo({
-        top: start + (travel * step) / 32,
-        behavior: "instant",
-      });
-      await new Promise(requestAnimationFrame);
-      samples.push(track.getBoundingClientRect().left);
+      const distance = (travel * step) / 32;
+      window.scrollTo({ top: start + distance, behavior: "instant" });
+      // Sample the whole transition, including the first frame before it starts.
+      const until = performance.now() + 750;
+      do {
+        await new Promise(requestAnimationFrame);
+        samples.push(track.getBoundingClientRect().left);
+      } while (
+        Math.abs(samples[samples.length - 1] + distance) >= 1 &&
+        performance.now() < until
+      );
+      errors.push(Math.abs(samples[samples.length - 1] + distance));
     }
-    return samples;
+    return { samples, errors };
   });
-  for (let i = 1; i < positions.length; i++)
-    expect(positions[i]).toBeLessThan(positions[i - 1]);
+  for (let i = 1; i < positions.samples.length; i++)
+    expect(positions.samples[i]).toBeLessThanOrEqual(
+      positions.samples[i - 1] + 0.5,
+    );
+  expect(Math.max(...positions.errors)).toBeLessThan(2);
 });

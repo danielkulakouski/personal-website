@@ -14,12 +14,16 @@ export function Experience() {
       point.querySelector<HTMLElement>("[data-heading]")!,
     );
     let centers: number[] = [];
+    let complete = false;
     function update() {
       const edge = innerHeight * 0.65 - list.getBoundingClientRect().top;
       const progress = Math.max(
         0,
         Math.min(edge, centers[centers.length - 1]) - centers[0],
       );
+      const atEnd = edge >= centers[centers.length - 1];
+      if (complete && atEnd) return;
+      complete = atEnd;
       list.style.setProperty("--progress", progress + "px");
       points.forEach((point, i) =>
         point.toggleAttribute("data-reached", centers[i] <= edge + 1),
@@ -40,6 +44,7 @@ export function Experience() {
         "--length",
         centers[centers.length - 1] - centers[0] + "px",
       );
+      complete = false;
       update();
     }
     const observer = new ResizeObserver(measure);

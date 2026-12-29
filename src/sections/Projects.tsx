@@ -77,12 +77,20 @@ export function Projects() {
     panel.toggleAttribute("data-scroll-animation", native);
     let travel = 0;
     let lastX = -1;
+    let lastTime = 0;
     function sync() {
       const x = Math.min(
         travel,
         Math.max(0, -panel.getBoundingClientRect().top),
       );
       if (x === lastX) return;
+      // Bridge gaps between touch updates without queuing motion or overshooting.
+      const now = performance.now();
+      const jump = lastX < 0 || Math.abs(x - lastX) > panel.clientWidth / 2;
+      const interval = Math.round(now - lastTime);
+      const duration = jump || interval < 24 ? 0 : Math.min(90, interval);
+      row.style.transitionDuration = duration + "ms";
+      lastTime = now;
       lastX = x;
       row.style.transform = `translate3d(${-x}px, 0, 0)`;
     }
@@ -102,6 +110,7 @@ export function Projects() {
       window.removeEventListener("scroll", sync);
       panel.removeAttribute("data-scroll-animation");
       panel.style.height = "";
+      row.style.transitionDuration = "";
       row.style.transform = "";
       row.style.removeProperty("--travel");
     };
