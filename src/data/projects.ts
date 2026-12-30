@@ -31,6 +31,8 @@ export const projects = [
       "Scan a barcode with your webcam and keep track of what’s left, what’s in it, and when it expires. Made for HackOn 2.0.",
     tags: ["HTML, CSS, JavaScript", "PHP and SQL", "AWS"],
     category: "Built with",
+    href: "https://github.com/Computer-Kids-Club/grotrack",
+    label: "GitHub",
   },
   {
     name: "WalkJog",
