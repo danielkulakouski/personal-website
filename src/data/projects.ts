@@ -10,7 +10,7 @@ export const projects = [
     href: "https://concert-archive-gallery.dan-kulakouski.workers.dev/",
     label: "Website",
     repository: "https://github.com/danielkulakouski/concert-archive-public",
-    demo: "https://youtu.be/EtnRHNfsV9M",
+    demo: "https://youtu.be/saMdzrwqvZo",
   },
   {
     name: "Sports Calendar Sync",
