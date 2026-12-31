@@ -61,10 +61,10 @@ function Project({
           }
         >
           <Button href={project.href}>{project.label}</Button>
+          {"demo" in project && <Button href={project.demo}>Demo</Button>}
           {"repository" in project && (
             <Button href={project.repository}>GitHub</Button>
           )}
-          {"demo" in project && <Button href={project.demo}>Demo</Button>}
         </div>
       )}
     </article>
