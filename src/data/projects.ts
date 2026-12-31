@@ -30,7 +30,7 @@ export const projects = [
     color: "#2a2a2e",
     id: "grotrack",
     description:
-      "Scan a barcode with your webcam and keep track of what’s left, what’s in it, and when it expires. Made for HackOn 2.0.",
+      "GroTrack helps households use groceries before they expire. Scan a barcode with a webcam to look up ingredients and nutrition facts, then enter the quantity and expiration date. The dashboard highlights what expires tomorrow and what’s already past its date. Built at HackOn 2.0.",
     tags: ["HTML, CSS, JavaScript", "PHP and SQL", "AWS"],
     category: "Built with",
     href: "https://github.com/Computer-Kids-Club/grotrack",
@@ -50,7 +50,7 @@ export const projects = [
     color: "#7a3b0c",
     id: "toolbox",
     description:
-      "Rent tools from other people. Built with a group at StarterHacks.",
+      "Need a drill for just one afternoon? Community Toolbox helps neighbours find tools to rent for one-off projects. Owners list their tools and set a rental price, and renters can compare listings in one place. Built as a team prototype at StarterHacks.",
     tags: ["HTML and CSS", "PHP", "MySQL"],
     category: "Built with",
     href: "https://github.com/danielkulakouski/communitytoolbox",
