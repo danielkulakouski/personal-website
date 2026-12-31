@@ -53,11 +53,18 @@ function Project({
         </ul>
       </div>
       {"href" in project && (
-        <div className="flex flex-wrap gap-3">
+        <div
+          className={
+            "demo" in project
+              ? "flex flex-wrap gap-2 [&>a]:px-4 sm:[&>a]:px-6"
+              : "flex flex-wrap gap-3"
+          }
+        >
           <Button href={project.href}>{project.label}</Button>
           {"repository" in project && (
             <Button href={project.repository}>GitHub</Button>
           )}
+          {"demo" in project && <Button href={project.demo}>Demo</Button>}
         </div>
       )}
     </article>
